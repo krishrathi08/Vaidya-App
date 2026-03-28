@@ -43,3 +43,32 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+key.properties
+**/key.properties
+android/local.properties
+config/dart_defines.local.json
+*.local.json
+
+# Test output
+coverage/
+
+# iOS / macOS
+**/ios/**/Pods/
+**/macos/**/Pods/
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+xcuserdata/
+
+# Firebase emulator
+.firebase/
+firebase-debug.log
+ui-debug.log
+firestore-debug.log
