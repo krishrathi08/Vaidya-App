@@ -373,7 +373,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
               SizedBox(width: width * 0.04),
               Expanded(
                 child: DropdownButtonFormField<String>(
-                  value: _selectedBloodGroup,
+                  initialValue: _selectedBloodGroup,
                   style: style_(fontSize: width * 0.04, color: Colors.black),
                   decoration: InputDecoration(
                     labelText: 'Blood Group *',
@@ -442,7 +442,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
           ),
           SizedBox(height: height * 0.02),
           DropdownButtonFormField<String>(
-            value: _selectedGender,
+            initialValue: _selectedGender,
             style: style_(fontSize: width * 0.04, color: Colors.black),
             decoration: InputDecoration(
               labelText: 'Gender *',
