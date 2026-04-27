@@ -1,4 +1,5 @@
 import 'package:http/http.dart' as http;
+import 'package:sanjeevika/config/app_config.dart';
 import 'dart:convert';
 
 class ChatMessage {
@@ -30,8 +31,8 @@ class ChatMessage {
 }
 
 class SanjeevikaAIService {
-  // 🔑 REPLACE WITH YOUR ACTUAL API KEY
-  static const String _apiKey = "AIzaSyDDOrqVUUZk_Q6HzfY3seO6fmerI5Wpbls";
+  // Passed at build time: --dart-define=GEMINI_API_KEY=... (see AppConfig)
+  static const String _apiKey = AppConfig.geminiApiKey;
   static const String _baseUrl =
       "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
 
@@ -243,8 +244,7 @@ class SanjeevikaAIService {
 
   /// Function to validate API key (optional)
   static bool isApiKeyConfigured() {
-    return _apiKey != "AIzaSyDDOrqVUUZk_Q6HzfY3seO6fmerI5Wpbls" &&
-        _apiKey.isNotEmpty;
+    return _apiKey.isNotEmpty;
   }
 
   /// Get count of messages in current conversation
