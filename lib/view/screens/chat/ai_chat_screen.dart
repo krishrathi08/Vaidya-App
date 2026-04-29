@@ -28,7 +28,14 @@ class _AiPageState extends State<AiPage> {
   }
 
   void _checkApiConfiguration() {
-    if (!SanjeevikaAIService.isApiKeyConfigured()) {}
+    if (!SanjeevikaAIService.isApiKeyConfigured()) {
+      _messages.add(ChatMessage(
+        text:
+            "The assistant is not set up in this build yet, so I cannot answer questions right now.",
+        isBot: true,
+        time: _getCurrentTime(),
+      ));
+    }
   }
 
   Future<void> _sendMessage() async {
