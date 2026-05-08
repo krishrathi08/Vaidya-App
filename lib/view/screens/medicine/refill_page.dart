@@ -1,3 +1,4 @@
+import 'package:sanjeevika/config/app_config.dart';
 import 'package:flutter/material.dart';
 import 'package:sanjeevika/services/patient_crud.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -138,8 +139,8 @@ class _RefillPageState extends State<RefillPage> {
   List<Map<String, dynamic>> medicines = [];
   bool isLoading = true;
 
-  // WhatsApp phone number (with country code) - Update this with your actual number
-  final String whatsappNumber = '919238262562';
+  // Pass --dart-define=REFILL_WHATSAPP=<country code + number> at build time.
+  final String whatsappNumber = AppConfig.refillWhatsapp;
 
   @override
   void initState() {
@@ -192,6 +193,16 @@ class _RefillPageState extends State<RefillPage> {
   }
 
   Future<void> _sendWhatsAppMessage(String medicineName, int quantity) async {
+    if (!AppConfig.hasRefillWhatsapp) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Refill requests are not set up in this build.'),
+          ),
+        );
+      }
+      return;
+    }
     try {
       String message = '''Hello! I would like to order a medicine refill:
 
