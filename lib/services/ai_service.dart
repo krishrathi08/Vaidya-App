@@ -199,10 +199,11 @@ class SanjeevikaAIService {
 
         return aiResponse;
       } else {
-        throw Exception('API Error: ${response.statusCode} - ${response.body}');
+        // Do not include response.body here: it can echo request details.
+        throw Exception('Gemini request failed (HTTP ${response.statusCode})');
       }
     } catch (e) {
-      print('AI Service Error: $e');
+      print('AI Service Error: ${e.runtimeType}');
       return 'I apologize, but I\'m having trouble connecting right now. Please try again in a moment, or contact our support team if the issue persists.';
     }
   }
