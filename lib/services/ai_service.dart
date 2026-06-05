@@ -2,12 +2,12 @@ import 'package:http/http.dart' as http;
 import 'package:sanjeevika/config/app_config.dart';
 import 'dart:convert';
 
-class ChatMessage {
+class AiMessage {
   final String role; // 'user' or 'model'
   final String content;
   final DateTime timestamp;
 
-  ChatMessage({
+  AiMessage({
     required this.role,
     required this.content,
     required this.timestamp,
@@ -21,8 +21,8 @@ class ChatMessage {
     };
   }
 
-  factory ChatMessage.fromJson(Map<String, dynamic> json) {
-    return ChatMessage(
+  factory AiMessage.fromJson(Map<String, dynamic> json) {
+    return AiMessage(
       role: json['role'],
       content: json['content'],
       timestamp: DateTime.parse(json['timestamp']),
@@ -37,7 +37,7 @@ class SanjeevikaAIService {
       "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
 
   // Store conversation history
-  static List<ChatMessage> _conversationHistory = [];
+  static List<AiMessage> _conversationHistory = [];
 
   // System prompt for Sanjeevika Assistant
   static const String _systemPrompt =
@@ -129,12 +129,12 @@ class SanjeevikaAIService {
   static void initializeConversation() {
     _conversationHistory.clear();
     // Add system initialization
-    _conversationHistory.add(ChatMessage(
+    _conversationHistory.add(AiMessage(
       role: 'user',
       content: _systemPrompt,
       timestamp: DateTime.now(),
     ));
-    _conversationHistory.add(ChatMessage(
+    _conversationHistory.add(AiMessage(
       role: 'model',
       content: "Okay, I understand.",
       timestamp: DateTime.now(),
@@ -145,7 +145,7 @@ class SanjeevikaAIService {
   static Future<String> generateResponse(String userMessage) async {
     try {
       // Add user message to history
-      _conversationHistory.add(ChatMessage(
+      _conversationHistory.add(AiMessage(
         role: 'user',
         content: userMessage,
         timestamp: DateTime.now(),
@@ -160,7 +160,7 @@ class SanjeevikaAIService {
         ]
       });
 
-      for (ChatMessage message in _conversationHistory) {
+      for (AiMessage message in _conversationHistory) {
         contents.add({
           "role": message.role,
           "parts": [
@@ -191,7 +191,7 @@ class SanjeevikaAIService {
             data['candidates'][0]['content']['parts'][0]['text'];
 
         // Add AI response to history
-        _conversationHistory.add(ChatMessage(
+        _conversationHistory.add(AiMessage(
           role: 'model',
           content: aiResponse,
           timestamp: DateTime.now(),
@@ -209,7 +209,7 @@ class SanjeevikaAIService {
   }
 
   /// Get conversation history
-  static List<ChatMessage> getConversationHistory() {
+  static List<AiMessage> getConversationHistory() {
     return List.from(_conversationHistory);
   }
 
@@ -227,15 +227,15 @@ class SanjeevikaAIService {
   static void loadConversationHistoryFromJson(
       List<Map<String, dynamic>> jsonHistory) {
     _conversationHistory =
-        jsonHistory.map((json) => ChatMessage.fromJson(json)).toList();
+        jsonHistory.map((json) => AiMessage.fromJson(json)).toList();
   }
 
   /// Manage conversation length (optional - to prevent very long conversations)
   static void trimConversationHistory({int maxMessages = 50}) {
     if (_conversationHistory.length > maxMessages) {
       // Keep system prompt (first 2 messages) and recent messages
-      List<ChatMessage> systemMessages = _conversationHistory.take(2).toList();
-      List<ChatMessage> recentMessages = _conversationHistory
+      List<AiMessage> systemMessages = _conversationHistory.take(2).toList();
+      List<AiMessage> recentMessages = _conversationHistory
           .skip(_conversationHistory.length - (maxMessages - 2))
           .toList();
 
