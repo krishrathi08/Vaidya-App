@@ -169,26 +169,33 @@ class SanjeevikaAIService {
         });
       }
 
-      final response = await http.post(
-        Uri.parse('$_baseUrl?key=$_apiKey'),
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: jsonEncode({
-          "contents": contents,
-          "generationConfig": {
-            "temperature": 0.7,
-            "topK": 40,
-            "topP": 0.95,
-            "maxOutputTokens": 1024,
-          }
-        }),
-      );
+      final response = await http
+          .post(
+            Uri.parse('$_baseUrl?key=$_apiKey'),
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: jsonEncode({
+              "contents": contents,
+              "generationConfig": {
+                "temperature": 0.7,
+                "topK": 40,
+                "topP": 0.95,
+                "maxOutputTokens": 1024,
+              }
+            }),
+          )
+          .timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
-        String aiResponse =
-            data['candidates'][0]['content']['parts'][0]['text'];
+        final candidates = data['candidates'];
+        if (candidates is! List || candidates.isEmpty) {
+          // Happens when the reply is blocked by safety filters.
+          throw Exception('Gemini returned no candidates');
+        }
+        final String aiResponse =
+            candidates[0]['content']['parts'][0]['text'] as String;
 
         // Add AI response to history
         _conversationHistory.add(AiMessage(
