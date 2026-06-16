@@ -26,6 +26,7 @@ class _AiPageState extends State<AiPage> {
   @override
   void initState() {
     super.initState();
+    SanjeevikaAIService.initializeConversation();
     _checkApiConfiguration();
   }
 

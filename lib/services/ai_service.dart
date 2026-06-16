@@ -125,20 +125,9 @@ class SanjeevikaAIService {
     
     If it may be urgent, calmly recommend calling a doctor or emergency service.""";
 
-  /// Initialize conversation with system prompt (call this once when starting a new chat)
+  /// Start a fresh conversation (call when the chat screen opens).
   static void initializeConversation() {
     _conversationHistory.clear();
-    // Add system initialization
-    _conversationHistory.add(AiMessage(
-      role: 'user',
-      content: _systemPrompt,
-      timestamp: DateTime.now(),
-    ));
-    _conversationHistory.add(AiMessage(
-      role: 'model',
-      content: "Okay, I understand.",
-      timestamp: DateTime.now(),
-    ));
   }
 
   /// Main function to generate AI response with memory
@@ -151,14 +140,12 @@ class SanjeevikaAIService {
         timestamp: DateTime.now(),
       ));
 
-      // Build contents array from conversation history
+      // Keep the request small: only the most recent turns are sent.
+      trimConversationHistory();
+
+      // Build contents array from conversation history (the user message is
+      // already in the history, the system prompt goes in systemInstruction).
       List<Map<String, dynamic>> contents = [];
-      contents.add({
-        "role": "user",
-        "parts": [
-          {"text": "$_systemPrompt\n\nUser: $userMessage"}
-        ]
-      });
 
       for (AiMessage message in _conversationHistory) {
         contents.add({
@@ -176,6 +163,11 @@ class SanjeevikaAIService {
               'Content-Type': 'application/json',
             },
             body: jsonEncode({
+              "systemInstruction": {
+                "parts": [
+                  {"text": _systemPrompt}
+                ]
+              },
               "contents": contents,
               "generationConfig": {
                 "temperature": 0.7,
@@ -211,6 +203,11 @@ class SanjeevikaAIService {
       }
     } catch (e) {
       print('AI Service Error: ${e.runtimeType}');
+      // Drop the unanswered user turn so the history keeps alternating.
+      if (_conversationHistory.isNotEmpty &&
+          _conversationHistory.last.role == 'user') {
+        _conversationHistory.removeLast();
+      }
       return 'I apologize, but I\'m having trouble connecting right now. Please try again in a moment, or contact our support team if the issue persists.';
     }
   }
@@ -237,16 +234,12 @@ class SanjeevikaAIService {
         jsonHistory.map((json) => AiMessage.fromJson(json)).toList();
   }
 
-  /// Manage conversation length (optional - to prevent very long conversations)
+  /// Keep only the most recent messages so long chats do not grow forever.
   static void trimConversationHistory({int maxMessages = 50}) {
     if (_conversationHistory.length > maxMessages) {
-      // Keep system prompt (first 2 messages) and recent messages
-      List<AiMessage> systemMessages = _conversationHistory.take(2).toList();
-      List<AiMessage> recentMessages = _conversationHistory
-          .skip(_conversationHistory.length - (maxMessages - 2))
+      _conversationHistory = _conversationHistory
+          .skip(_conversationHistory.length - maxMessages)
           .toList();
-
-      _conversationHistory = [...systemMessages, ...recentMessages];
     }
   }
 
