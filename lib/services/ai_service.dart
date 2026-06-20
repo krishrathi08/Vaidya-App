@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:sanjeevika/config/app_config.dart';
 import 'dart:convert';
@@ -202,7 +203,7 @@ class SanjeevikaAIService {
         throw Exception('Gemini request failed (HTTP ${response.statusCode})');
       }
     } catch (e) {
-      print('AI Service Error: ${e.runtimeType}');
+      debugPrint('AI Service Error: ${e.runtimeType}');
       // Drop the unanswered user turn so the history keeps alternating.
       if (_conversationHistory.isNotEmpty &&
           _conversationHistory.last.role == 'user') {

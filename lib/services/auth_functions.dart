@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import '../view/widgets/common/loading_screen.dart';
@@ -34,7 +35,7 @@ Future<UserCredential?> signInWithGoogle() async {
     return results[0] as UserCredential?;
   } catch (e) {
     Get.back(); // Close loading screen on error
-    print('Error signing in with Google: $e');
+    debugPrint('Error signing in with Google: $e');
     return null;
   }
 }

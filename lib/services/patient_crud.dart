@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:sanjeevika/services/user_session.dart';
 import 'package:sanjeevika/services/medicine_status_service.dart';
@@ -15,7 +16,7 @@ class PatientDatabase {
       pid = data.patient_ID.value;
 
       if (pid.isEmpty) {
-        print('Error: Patient ID is empty');
+        debugPrint('Error: Patient ID is empty');
         return false;
       }
 
@@ -32,11 +33,11 @@ class PatientDatabase {
       // Save to local storage
       await UserSession.saveProfileData(profileData);
 
-      print(
+      debugPrint(
           'Patient profile saved successfully to both Firestore and local storage');
       return true;
     } catch (e) {
-      print('Error saving patient profile: $e');
+      debugPrint('Error saving patient profile: $e');
       return false;
     }
   }
@@ -47,7 +48,7 @@ class PatientDatabase {
       pid = data.patient_ID.value;
 
       if (pid.isEmpty) {
-        print('Error: Patient ID is empty');
+        debugPrint('Error: Patient ID is empty');
         return await UserSession.getLocalProfileData();
       }
 
@@ -66,11 +67,11 @@ class PatientDatabase {
         return firestoreData;
       } else {
         // Fallback to local storage
-        print('No Firestore data found, using local storage');
+        debugPrint('No Firestore data found, using local storage');
         return await UserSession.getLocalProfileData();
       }
     } catch (e) {
-      print(
+      debugPrint(
           'Error getting patient profile from Firestore, trying local storage: $e');
       // Fallback to local storage
       return await UserSession.getLocalProfileData();
@@ -83,7 +84,7 @@ class PatientDatabase {
       pid = data.patient_ID.value;
 
       if (pid.isEmpty) {
-        print('Error: Patient ID is empty');
+        debugPrint('Error: Patient ID is empty');
         return false;
       }
 
@@ -109,7 +110,7 @@ class PatientDatabase {
 
       return true;
     } catch (e) {
-      print('Error updating patient profile: $e');
+      debugPrint('Error updating patient profile: $e');
       return false;
     }
   }
@@ -132,7 +133,7 @@ class PatientDatabase {
       pid = data.patient_ID.value;
 
       if (pid.isEmpty) {
-        print('Error: Patient ID is empty');
+        debugPrint('Error: Patient ID is empty');
         return false;
       }
 
@@ -141,7 +142,7 @@ class PatientDatabase {
 
       return true;
     } catch (e) {
-      print('Error deleting patient profile: $e');
+      debugPrint('Error deleting patient profile: $e');
       return false;
     }
   }
@@ -155,7 +156,7 @@ class PatientDatabase {
       }
       return [];
     } catch (e) {
-      print('Error getting emergency contacts: $e');
+      debugPrint('Error getting emergency contacts: $e');
       return [];
     }
   }
@@ -183,7 +184,7 @@ class PatientDatabase {
       }
       return [];
     } catch (e) {
-      print('Error getting all medicines: $e');
+      debugPrint('Error getting all medicines: $e');
       return [];
     }
   }
@@ -265,7 +266,7 @@ class PatientDatabase {
       }
       return todaysMedications;
     } catch (e) {
-      print('Error getting today\'s medications: $e');
+      debugPrint('Error getting today\'s medications: $e');
       return [];
     }
   }
