@@ -165,7 +165,7 @@ class _RefillPageState extends State<RefillPage> {
         isLoading = false;
       });
     } catch (e) {
-      print('Error loading medicines: $e');
+      debugPrint('Error loading medicines: $e');
       setState(() {
         isLoading = false;
       });

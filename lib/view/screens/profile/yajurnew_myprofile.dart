@@ -68,7 +68,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
       final patientDatabase = PatientDatabase();
       final data = await patientDatabase.getPatientProfile();
 
-      print('Loaded profile data: $data');
+      debugPrint('Loaded profile data: $data');
 
       if (data != null && data['personalInfo'] != null) {
         final personalInfo = data['personalInfo'];
@@ -96,15 +96,15 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
           _isLoadingData = false;
         });
 
-        print('Profile data loaded successfully');
+        debugPrint('Profile data loaded successfully');
       } else {
-        print('No profile data found or personalInfo is null');
+        debugPrint('No profile data found or personalInfo is null');
         setState(() {
           _isLoadingData = false;
         });
       }
     } catch (e) {
-      print('Error loading user data: $e');
+      debugPrint('Error loading user data: $e');
       setState(() {
         _isLoadingData = false;
       });
@@ -817,7 +817,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
         });
         _showSuccessSnackBar('Profile saved successfully!');
       } else {
-        print('Profile update failed.');
+        debugPrint('Profile update failed.');
         setState(() => _isLoading = false);
         _showErrorSnackBar('Failed to save profile. Please try again.');
       }

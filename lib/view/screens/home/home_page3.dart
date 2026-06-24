@@ -107,7 +107,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
         isLoading = false;
       });
     } catch (e) {
-      print('Error loading today\'s medications: $e');
+      debugPrint('Error loading today\'s medications: $e');
       setState(() {
         isLoading = false;
       });

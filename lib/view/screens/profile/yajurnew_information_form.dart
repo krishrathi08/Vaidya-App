@@ -71,14 +71,14 @@ class _InformationFormState extends State<InformationForm> {
 
       // If no data found, try to force sync
       if (profileData == null) {
-        print('No profile data found, attempting force sync...');
+        debugPrint('No profile data found, attempting force sync...');
         profileData = await UserSession.forceSync();
       }
 
       if (profileData != null) {
         await _populateFormWithData(profileData);
       } else {
-        print('No existing data found, starting with empty form');
+        debugPrint('No existing data found, starting with empty form');
         // Initialize with empty data but ensure data controller has basic info
         _initializeEmptyForm();
       }
@@ -87,7 +87,7 @@ class _InformationFormState extends State<InformationForm> {
         _isLoadingData = false;
       });
     } catch (e) {
-      print('Error loading existing data: $e');
+      debugPrint('Error loading existing data: $e');
       setState(() {
         _isLoadingData = false;
       });
@@ -167,9 +167,9 @@ class _InformationFormState extends State<InformationForm> {
         }
       }
 
-      print('Form populated successfully with existing data');
+      debugPrint('Form populated successfully with existing data');
     } catch (e) {
-      print('Error populating form with data: $e');
+      debugPrint('Error populating form with data: $e');
       _initializeEmptyForm();
     }
   }
@@ -272,7 +272,7 @@ class _InformationFormState extends State<InformationForm> {
           throw Exception('Failed to save profile data');
         }
       } catch (e) {
-        print('Error submitting form: $e');
+        debugPrint('Error submitting form: $e');
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Error saving information. Please try again.'),

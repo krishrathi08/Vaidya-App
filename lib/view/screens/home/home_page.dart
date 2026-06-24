@@ -45,7 +45,7 @@ class _HomePageState extends State<HomePage> {
         isLoading = false;
       });
     } catch (e) {
-      print('Error loading home page data: $e');
+      debugPrint('Error loading home page data: $e');
       setState(() {
         isLoading = false;
       });
@@ -379,6 +379,6 @@ class _HomePageState extends State<HomePage> {
   }
 
   void _dismissNotification() {
-    print('Notification dismissed');
+    debugPrint('Notification dismissed');
   }
 }

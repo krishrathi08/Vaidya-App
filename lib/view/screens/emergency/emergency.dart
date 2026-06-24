@@ -37,7 +37,7 @@ class _EmergencyPageState extends State<EmergencyPage> {
         isLoading = false;
       });
     } catch (e) {
-      print('Error loading emergency contacts: $e');
+      debugPrint('Error loading emergency contacts: $e');
       setState(() {
         isLoading = false;
       });
