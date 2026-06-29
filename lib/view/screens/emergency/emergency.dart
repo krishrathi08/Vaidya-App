@@ -49,6 +49,7 @@ class _EmergencyPageState extends State<EmergencyPage> {
     if (await canLaunchUrl(url)) {
       await launchUrl(url);
     } else {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Could not launch dialer')),
       );

@@ -77,12 +77,14 @@ class _LoginPageState extends State<LoginPage> {
 
         data.set_patient_email(user.email ?? phoneController.text.trim());
 
+        if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text("Login successful!")),
         );
         navigateWithLoading();
       } else {
         Get.back(); // Close loading dialog
+        if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text("OTP verification failed")),
         );
@@ -103,11 +105,13 @@ class _LoginPageState extends State<LoginPage> {
 
       data.set_patient_email(user.email.toString());
 
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Signed in user as ${user.displayName}')),
       );
       Get.off(getstartedscreen());
     } else {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Google sign-in cancelled or failed')),
       );

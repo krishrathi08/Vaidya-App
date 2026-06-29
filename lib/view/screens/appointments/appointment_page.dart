@@ -199,7 +199,7 @@ class AppointmentCard extends StatelessWidget {
       builder: (BuildContext context) {
         // Auto dismiss after 3 seconds
         Future.delayed(const Duration(seconds: 3), () {
-          if (Navigator.of(context).canPop()) {
+          if (context.mounted && Navigator.of(context).canPop()) {
             Navigator.of(context).pop();
           }
         });

@@ -260,6 +260,7 @@ class _InformationFormState extends State<InformationForm> {
             profileData: formData,
           );
 
+          if (!mounted) return;
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text('Information saved successfully!'),
@@ -273,6 +274,7 @@ class _InformationFormState extends State<InformationForm> {
         }
       } catch (e) {
         debugPrint('Error submitting form: $e');
+        if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Error saving information. Please try again.'),
@@ -427,6 +429,7 @@ class _InformationFormState extends State<InformationForm> {
         });
       }
     } catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Error picking image: $e'),
