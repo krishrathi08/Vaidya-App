@@ -243,7 +243,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.grey.withOpacity(0.3),
+                  color: Colors.grey.withValues(alpha: 0.3),
                   spreadRadius: 2,
                   blurRadius: 8,
                   offset: Offset(0, 2),
@@ -318,7 +318,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
         borderRadius: BorderRadius.circular(width * 0.04),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 5,
             offset: Offset(0, 2),
@@ -483,7 +483,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
         borderRadius: BorderRadius.circular(width * 0.04),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 5,
             offset: Offset(0, 2),
@@ -698,7 +698,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
           Container(
             padding: EdgeInsets.all(width * 0.04),
             decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
+              color: color.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(width * 0.04),
             ),
             child: Icon(

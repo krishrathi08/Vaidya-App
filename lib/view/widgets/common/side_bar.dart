@@ -74,7 +74,7 @@ class _CustomSideBarState extends State<CustomSideBar> {
         ),
         boxShadow: [
           BoxShadow(
-            color: CustomSideBar._primaryGreen.withOpacity(0.1),
+            color: CustomSideBar._primaryGreen.withValues(alpha: 0.1),
             blurRadius: 8,
             offset: const Offset(0, 4),
           ),
@@ -137,7 +137,7 @@ class _CustomSideBarState extends State<CustomSideBar> {
                 vertical: height * 0.015, // 1.5% of screen height
               ),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.4),
+                color: Colors.white.withValues(alpha: 0.4),
                 borderRadius:
                     BorderRadius.circular(width * 0.03), // 3% of screen width
                 border: Border.all(color: const Color(0xff97FF8D)),
@@ -284,8 +284,8 @@ class _CustomSideBarState extends State<CustomSideBar> {
           onTap: onTap,
           borderRadius:
               BorderRadius.circular(width * 0.03), // 3% of screen width
-          splashColor: CustomSideBar._lightGreen.withOpacity(0.3),
-          highlightColor: CustomSideBar._lightGreen.withOpacity(0.2),
+          splashColor: CustomSideBar._lightGreen.withValues(alpha: 0.3),
+          highlightColor: CustomSideBar._lightGreen.withValues(alpha: 0.2),
           child: Container(
             padding: EdgeInsets.symmetric(
               horizontal: width * 0.04, // 4% of screen width
@@ -296,7 +296,7 @@ class _CustomSideBarState extends State<CustomSideBar> {
                 Container(
                   padding: EdgeInsets.all(width * 0.02), // 2% of screen width
                   decoration: BoxDecoration(
-                    color: CustomSideBar._lightGreen.withOpacity(0.3),
+                    color: CustomSideBar._lightGreen.withValues(alpha: 0.3),
                     borderRadius: BorderRadius.circular(
                         width * 0.02), // 2% of screen width
                   ),

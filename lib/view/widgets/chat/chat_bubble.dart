@@ -61,7 +61,7 @@ class ChatBubble extends StatelessWidget {
                         borderRadius: BorderRadius.circular(size.width * 0.05),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.05),
+                            color: Colors.black.withValues(alpha: 0.05),
                             blurRadius: 5,
                             offset: const Offset(0, 2),
                           ),
@@ -142,7 +142,7 @@ class LoadingBubble extends StatelessWidget {
                     borderRadius: BorderRadius.circular(size.width * 0.05),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
+                        color: Colors.black.withValues(alpha: 0.05),
                         blurRadius: 5,
                         offset: const Offset(0, 2),
                       ),
