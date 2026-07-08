@@ -5,8 +5,6 @@ import 'package:sanjeevika/view/screens/emergency/emergency.dart';
 import 'package:sanjeevika/view/screens/auth/login_page.dart';
 import 'package:get/get.dart';
 import 'package:sanjeevika/view/screens/profile/yajurnew_information_form.dart';
-import 'package:sanjeevika/view/screens/medicine/my_medicine.dart';
-import 'package:sanjeevika/view/screens/profile/yajurnew_myprofile.dart';
 import 'package:sanjeevika/utils/functions_uses.dart';
 
 class CustomSideBar extends StatefulWidget {
@@ -379,50 +377,6 @@ class _CustomSideBarState extends State<CustomSideBar> {
   void _navigateToHome(BuildContext context) {
     Navigator.pop(context);
     debugPrint('Navigating to Home');
-  }
-
-  void _navigateToProfile(BuildContext context) {
-    Navigator.pop(context);
-    Navigator.push(
-      context,
-      PageRouteBuilder(
-        pageBuilder: (context, animation, secondaryAnimation) =>
-            MyProfilePage(),
-        transitionsBuilder: (context, animation, secondaryAnimation, child) {
-          return SlideTransition(
-            position: animation.drive(
-              Tween(begin: const Offset(1.0, 0.0), end: Offset.zero),
-            ),
-            child: child,
-          );
-        },
-      ),
-    );
-  }
-
-  void _navigateToMedicine(BuildContext context) {
-    Navigator.pop(context);
-    Navigator.push(
-      context,
-      PageRouteBuilder(
-        pageBuilder: (context, animation, secondaryAnimation) =>
-            const MyMedicinePage(),
-        transitionsBuilder: (context, animation, secondaryAnimation, child) {
-          return SlideTransition(
-            position: animation.drive(
-              Tween(begin: const Offset(1.0, 0.0), end: Offset.zero),
-            ),
-            child: child,
-          );
-        },
-      ),
-    );
-  }
-
-  void _navigateToSettings(BuildContext context) {
-    Navigator.pop(context);
-    debugPrint('Navigating to Settings');
-    // TODO: Implement settings page navigation
   }
 
   void _handleLogout(BuildContext context) {
