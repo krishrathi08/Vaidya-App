@@ -3,7 +3,6 @@ import 'dart:convert';
 
 class MedicineStatusService {
   static const String _missedMedicinesKey = 'missedMedicines';
-  static const String _dismissedNotificationsKey = 'dismissedNotifications';
 
   /// Update medicine status based on current time
   static String getMedicineStatus(Map<String, dynamic> timing) {

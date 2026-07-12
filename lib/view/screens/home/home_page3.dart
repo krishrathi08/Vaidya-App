@@ -192,7 +192,6 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
 
   Widget _buildStackedCards() {
     double width = SizeConfig.screenWidth;
-    double height = SizeConfig.screenHeight;
 
     return GestureDetector(
       onTap: () => _showMedicationBottomSheet(),
@@ -487,14 +486,10 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
   }
 
   Widget _buildBottomSheetMedicationCard(Map<String, dynamic> medication) {
-    double width = SizeConfig.screenWidth;
-    double height = SizeConfig.screenHeight;
     {
       double width = SizeConfig.screenWidth;
       double height = SizeConfig.screenHeight;
 
-      Color cardColor;
-      Color statusColor;
       String statusText;
       String buttonText;
       Color buttontextcolor;

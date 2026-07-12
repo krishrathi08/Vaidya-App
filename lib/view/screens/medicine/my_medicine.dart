@@ -580,10 +580,6 @@ class _MyMedicinePageState extends State<MyMedicinePage> {
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
 
-      // Collect all form data
-      List<Map<String, dynamic>> diseases =
-          _diseases.map((disease) => disease.toMap()).toList();
-
       // Show success message
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
