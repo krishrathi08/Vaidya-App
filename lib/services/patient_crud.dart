@@ -7,13 +7,13 @@ import 'package:get/get.dart';
 
 class PatientDatabase {
   final data = Get.find<Datacontroller>();
-  late String pid = data.patient_ID.value;
+  late String pid = data.patientId.value;
 
   /// Save complete patient profile to Firestore and local storage
   Future<bool> savePatientProfile(Map<String, dynamic> profileData) async {
     try {
       // Ensure we have the current patient ID
-      pid = data.patient_ID.value;
+      pid = data.patientId.value;
 
       if (pid.isEmpty) {
         debugPrint('Error: Patient ID is empty');
@@ -45,7 +45,7 @@ class PatientDatabase {
   /// Fetch patient profile with fallback to local storage
   Future<Map<String, dynamic>?> getPatientProfile() async {
     try {
-      pid = data.patient_ID.value;
+      pid = data.patientId.value;
 
       if (pid.isEmpty) {
         debugPrint('Error: Patient ID is empty');
@@ -81,7 +81,7 @@ class PatientDatabase {
   /// Update specific fields in patient profile
   Future<bool> updatePatientProfile(Map<String, dynamic> updatedData) async {
     try {
-      pid = data.patient_ID.value;
+      pid = data.patientId.value;
 
       if (pid.isEmpty) {
         debugPrint('Error: Patient ID is empty');
@@ -130,7 +130,7 @@ class PatientDatabase {
   /// Delete patient profile document from Firestore and local storage
   Future<bool> deletePatientProfile() async {
     try {
-      pid = data.patient_ID.value;
+      pid = data.patientId.value;
 
       if (pid.isEmpty) {
         debugPrint('Error: Patient ID is empty');

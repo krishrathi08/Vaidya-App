@@ -75,7 +75,7 @@ class _LoginPageState extends State<LoginPage> {
           email: user.email ?? phoneController.text.trim(),
         );
 
-        data.set_patient_email(user.email ?? phoneController.text.trim());
+        data.setPatientEmail(user.email ?? phoneController.text.trim());
 
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
@@ -103,7 +103,7 @@ class _LoginPageState extends State<LoginPage> {
         email: user.email!,
       );
 
-      data.set_patient_email(user.email.toString());
+      data.setPatientEmail(user.email.toString());
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(

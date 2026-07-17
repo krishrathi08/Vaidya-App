@@ -34,8 +34,8 @@ class UserSession {
 
       // Update the data controller
       final dataController = Get.find<Datacontroller>();
-      dataController.patient_ID.value = patientId;
-      dataController.set_patient_email(email);
+      dataController.patientId.value = patientId;
+      dataController.setPatientEmail(email);
 
       debugPrint('Enhanced user session saved successfully: $patientId, $email');
     } catch (e) {
@@ -84,10 +84,10 @@ class UserSession {
         if (patientId != null && patientId.isNotEmpty) {
           // Restore patient ID and email in data controller
           final dataController = Get.find<Datacontroller>();
-          dataController.patient_ID.value = patientId;
+          dataController.patientId.value = patientId;
 
           if (email != null && email.isNotEmpty) {
-            dataController.set_patient_email(email);
+            dataController.setPatientEmail(email);
           }
 
           // Try to sync with Firestore and update local data
@@ -120,19 +120,19 @@ class UserSession {
 
       // Update data controller values
       if (name != null) {
-        dataController.set_patient_name(name);
+        dataController.setPatientName(name);
       }
       if (phone != null) {
-        dataController.set_patient_phonenumber(phone);
+        dataController.setPatientPhoneNumber(phone);
       }
       if (dob != null) {
-        dataController.set_patient_dob(dob);
+        dataController.setPatientDob(dob);
       }
       if (bloodGroup != null) {
-        dataController.set_patient_blood_group(bloodGroup);
+        dataController.setPatientBloodGroup(bloodGroup);
       }
       if (email != null) {
-        dataController.set_patient_email(email);
+        dataController.setPatientEmail(email);
       }
 
       // Get current profile data and update it
@@ -213,7 +213,7 @@ class UserSession {
 
       // Clear data controller
       final dataController = Get.find<Datacontroller>();
-      dataController.patient_ID.value = '';
+      dataController.patientId.value = '';
 
       debugPrint('Enhanced user session cleared successfully');
     } catch (e) {
@@ -252,7 +252,7 @@ class UserSession {
       await prefs.setString(_userEmailKey, email);
 
       final dataController = Get.find<Datacontroller>();
-      dataController.set_patient_email(email);
+      dataController.setPatientEmail(email);
 
       debugPrint('Session email updated successfully');
     } catch (e) {

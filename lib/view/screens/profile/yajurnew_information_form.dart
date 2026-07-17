@@ -106,19 +106,19 @@ class _InformationFormState extends State<InformationForm> {
         _selectedBloodGroup = personalInfo['bloodGroup'] ?? '';
 
         // Update data controller
-        data.set_patient_name(personalInfo['name'] ?? '');
-        data.set_patient_phonenumber(personalInfo['phone'] ?? '');
-        data.set_patient_dob(personalInfo['dateOfBirth'] ?? '');
-        data.set_patient_blood_group(personalInfo['bloodGroup'] ?? '');
+        data.setPatientName(personalInfo['name'] ?? '');
+        data.setPatientPhoneNumber(personalInfo['phone'] ?? '');
+        data.setPatientDob(personalInfo['dateOfBirth'] ?? '');
+        data.setPatientBloodGroup(personalInfo['bloodGroup'] ?? '');
 
         // Generate and set patient ID if not already set
-        if (data.patient_ID.value.isEmpty &&
+        if (data.patientId.value.isEmpty &&
             personalInfo['name'] != null &&
             personalInfo['dateOfBirth'] != null &&
             personalInfo['bloodGroup'] != null) {
           String patientId = getPatientID(personalInfo['name'],
               personalInfo['dateOfBirth'], personalInfo['bloodGroup']);
-          data.set_patient_ID(patientId);
+          data.setPatientId(patientId);
         }
       }
 
@@ -228,11 +228,11 @@ class _InformationFormState extends State<InformationForm> {
         String patientId = getPatientID(name, dob, bloodGroup);
 
         // Update data controller
-        data.set_patient_ID(patientId);
-        data.set_patient_name(name);
-        data.set_patient_dob(dob);
-        data.set_patient_blood_group(bloodGroup);
-        data.set_patient_phonenumber(_phoneController.text);
+        data.setPatientId(patientId);
+        data.setPatientName(name);
+        data.setPatientDob(dob);
+        data.setPatientBloodGroup(bloodGroup);
+        data.setPatientPhoneNumber(_phoneController.text);
 
         // Collect all form data
         Map<String, dynamic> formData = {
@@ -256,7 +256,7 @@ class _InformationFormState extends State<InformationForm> {
           // Update session with complete profile data
           await UserSession.saveUserSession(
             patientId: patientId,
-            email: data.patient_email.value,
+            email: data.patientEmail.value,
             profileData: formData,
           );
 
@@ -766,7 +766,7 @@ class _InformationFormState extends State<InformationForm> {
             },
             onSaved: (value) {
               setState(() {
-                data.set_patient_name(value.toString().toUpperCase());
+                data.setPatientName(value.toString().toUpperCase());
               });
             },
           ),
@@ -798,7 +798,7 @@ class _InformationFormState extends State<InformationForm> {
             onChanged: (String? newValue) {
               setState(() {
                 _selectedBloodGroup = newValue!;
-                data.set_patient_blood_group(newValue.toString().toUpperCase());
+                data.setPatientBloodGroup(newValue.toString().toUpperCase());
               });
             },
             validator: (value) {
@@ -808,7 +808,7 @@ class _InformationFormState extends State<InformationForm> {
               return null;
             },
             onSaved: (value) {
-              data.set_patient_blood_group(value.toString().toUpperCase());
+              data.setPatientBloodGroup(value.toString().toUpperCase());
             },
           ),
           SizedBox(height: size / 25),
@@ -837,11 +837,11 @@ class _InformationFormState extends State<InformationForm> {
             onSaved: (value) {
               if (value == null) {
                 setState(() {
-                  data.set_patient_phonenumber('');
+                  data.setPatientPhoneNumber('');
                 });
               } else {
                 setState(() {
-                  data.set_patient_phonenumber(value.toString());
+                  data.setPatientPhoneNumber(value.toString());
                 });
               }
             },
@@ -879,7 +879,7 @@ class _InformationFormState extends State<InformationForm> {
             },
             onSaved: (value) {
               setState(() {
-                data.set_patient_dob(value.toString().toUpperCase());
+                data.setPatientDob(value.toString().toUpperCase());
               });
             },
           ),

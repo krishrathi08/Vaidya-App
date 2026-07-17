@@ -280,8 +280,8 @@ class _HomePageState extends State<HomePage> {
                   left: width *
                       0.015), // Reduced from 0.018 to 0.012 (1.2% of screen width)
               child: Obx(() => Text(
-                    data.patient_ID.value.isNotEmpty
-                        ? data.patient_ID.value
+                    data.patientId.value.isNotEmpty
+                        ? data.patientId.value
                         : 'SJVK-LOADING',
                     style: style_(
                       color: Color(0xFF005014),

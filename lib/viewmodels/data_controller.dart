@@ -3,52 +3,52 @@ import 'package:get/get.dart';
 class Datacontroller extends GetxController {
   double size = 0;
 
-  var patient_name = ''.obs;
-  var patient_dob = ''.obs;
-  var patient_age = ''.obs;
-  var patient_phonenumber = ''.obs;
-  var patient_email = ''.obs;
-  var patient_blood_group = ''.obs;
-  var patient_ID = ''.obs;
-  var getstartedclicked = true.obs;
+  var patientName = ''.obs;
+  var patientDob = ''.obs;
+  var patientAge = ''.obs;
+  var patientPhoneNumber = ''.obs;
+  var patientEmail = ''.obs;
+  var patientBloodGroup = ''.obs;
+  var patientId = ''.obs;
+  var getStartedClicked = true.obs;
 
-  void set_patient_name(String name) {
-    patient_name.value = name;
+  void setPatientName(String name) {
+    patientName.value = name;
   }
 
-  void set_patient_email(String name) {
-    patient_email.value = name;
+  void setPatientEmail(String name) {
+    patientEmail.value = name;
   }
 
-  void gegstartedclickstatechange() {
-    getstartedclicked.value = true;
+  void getStartedClickStateChange() {
+    getStartedClicked.value = true;
   }
 
-  void sidebarclicked() {
-    getstartedclicked.value = false;
+  void sidebarClicked() {
+    getStartedClicked.value = false;
   }
 
-  void set_patient_ID(String name) {
-    patient_ID.value = name;
+  void setPatientId(String name) {
+    patientId.value = name;
   }
 
-  void set_patient_dob(String dob) {
-    patient_dob.value = dob;
+  void setPatientDob(String dob) {
+    patientDob.value = dob;
   }
 
-  void set_patient_age(String age) {
-    patient_age.value = age;
+  void setPatientAge(String age) {
+    patientAge.value = age;
   }
 
-  void set_patient_phonenumber(String phonenumber) {
-    patient_phonenumber.value = phonenumber;
+  void setPatientPhoneNumber(String phonenumber) {
+    patientPhoneNumber.value = phonenumber;
   }
 
-  void set_patient_blood_group(String bloodGroup) {
-    patient_blood_group.value = bloodGroup;
+  void setPatientBloodGroup(String bloodGroup) {
+    patientBloodGroup.value = bloodGroup;
   }
 
-  void Setsize(double size) {
+  void setSize(double size) {
     this.size = size;
     update();
   }

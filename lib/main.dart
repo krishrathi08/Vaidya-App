@@ -30,7 +30,7 @@ class Myapp extends StatelessWidget {
       theme: ThemeData(fontFamily: 'Montserrat'),
       home: Builder(builder: (context) {
         double measuretxt = MediaQuery.of(context).size.width * 0.95;
-        Get.find<Datacontroller>().Setsize(measuretxt);
+        Get.find<Datacontroller>().setSize(measuretxt);
 
         return SplashScreen();
       }),

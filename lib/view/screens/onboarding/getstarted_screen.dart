@@ -92,7 +92,7 @@ class _getstartedscreenState extends State<getstartedscreen> {
                       backgroundColor: const Color(0xff22C55E),
                     ),
                     onPressed: () {
-                      Get.find<Datacontroller>().getstartedclicked();
+                      Get.find<Datacontroller>().getStartedClicked();
                       navigateWithLoading();
                     },
                     child: const Text(
