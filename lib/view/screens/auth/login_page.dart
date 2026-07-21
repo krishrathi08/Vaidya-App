@@ -30,7 +30,7 @@ class _LoginPageState extends State<LoginPage> {
     bool isLoggedIn = await UserSession.isUserLoggedIn();
     if (isLoggedIn) {
       // User is already logged in, navigate to home/getstarted screen
-      Get.off(() => getstartedscreen());
+      Get.off(() => GetStartedScreen());
     }
   }
 
@@ -62,7 +62,7 @@ class _LoginPageState extends State<LoginPage> {
 
   void verifyOTP() async {
     if (_verificationId != null && otpController.text.trim().length == 6) {
-      Get.dialog(loading_screen());
+      Get.dialog(LoadingScreen());
       final user = await _phoneAuthService.signInWithOTP(
         verificationId: _verificationId!,
         smsCode: otpController.text.trim(),
@@ -109,7 +109,7 @@ class _LoginPageState extends State<LoginPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Signed in user as ${user.displayName}')),
       );
-      Get.off(getstartedscreen());
+      Get.off(GetStartedScreen());
     } else {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -399,7 +399,7 @@ class _LoginPageState extends State<LoginPage> {
 void navigateWithLoading() async {
   // Show the loading screen as a full dialog
   Get.dialog(
-    loading_screen(),
+    LoadingScreen(),
     barrierDismissible: false,
   );
 
@@ -409,7 +409,7 @@ void navigateWithLoading() async {
   // Close the loading dialog
   Get.back();
 
-  Get.off(() => getstartedscreen(),
+  Get.off(() => GetStartedScreen(),
       transition: Transition.rightToLeft,
       duration: Duration(milliseconds: 350));
 }

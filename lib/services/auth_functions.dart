@@ -7,7 +7,7 @@ import 'package:get/get.dart';
 Future<UserCredential?> signInWithGoogle() async {
   // Show loading screen
   Get.dialog(
-    const loading_screen(),
+    const LoadingScreen(),
     barrierDismissible: false,
   );
 

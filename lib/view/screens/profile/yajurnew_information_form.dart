@@ -1438,7 +1438,7 @@ class EmergencyContact {
 void navigateWithLoading() async {
   // Show the loading screen as a full dialog
   Get.dialog(
-    loading_screen(),
+    LoadingScreen(),
     barrierDismissible: false,
   );
 

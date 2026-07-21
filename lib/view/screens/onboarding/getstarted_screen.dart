@@ -4,14 +4,14 @@ import 'package:sanjeevika/view/widgets/common/loading_screen.dart';
 import 'package:sanjeevika/view/screens/profile/yajurnew_information_form.dart';
 import '../../../viewmodels/data_controller.dart';
 
-class getstartedscreen extends StatefulWidget {
-  const getstartedscreen({super.key});
+class GetStartedScreen extends StatefulWidget {
+  const GetStartedScreen({super.key});
 
   @override
-  State<getstartedscreen> createState() => _getstartedscreenState();
+  State<GetStartedScreen> createState() => _GetStartedScreenState();
 }
 
-class _getstartedscreenState extends State<getstartedscreen> {
+class _GetStartedScreenState extends State<GetStartedScreen> {
   // Removed: final data = Get.find<Datacontroller>();
 
   @override
@@ -115,7 +115,7 @@ class _getstartedscreenState extends State<getstartedscreen> {
 
 void navigateWithLoading() async {
   Get.dialog(
-    loading_screen(),
+    LoadingScreen(),
     barrierDismissible: false,
   );
 

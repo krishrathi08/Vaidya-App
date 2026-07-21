@@ -3,14 +3,14 @@ import 'package:get/get.dart';
 import '../../../viewmodels/data_controller.dart';
 import 'package:lottie/lottie.dart';
 
-class loading_screen extends StatefulWidget {
-  const loading_screen({super.key});
+class LoadingScreen extends StatefulWidget {
+  const LoadingScreen({super.key});
 
   @override
-  State<loading_screen> createState() => _loading_screenState();
+  State<LoadingScreen> createState() => _LoadingScreenState();
 }
 
-class _loading_screenState extends State<loading_screen> {
+class _LoadingScreenState extends State<LoadingScreen> {
   late Datacontroller data;
   @override
   void initState() {
