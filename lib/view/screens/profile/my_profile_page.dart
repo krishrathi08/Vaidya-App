@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sanjeevika/services/patient_crud.dart';
-import '../../../utils/functions_uses.dart';
+import '../../../utils/ui_helpers.dart';
 import 'package:sanjeevika/services/user_session.dart';
 
 class MyProfilePage extends StatefulWidget {

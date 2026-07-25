@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:sanjeevika/view/screens/profile/yajurnew_myprofile.dart';
+import 'package:sanjeevika/view/screens/profile/my_profile_page.dart';
 import 'home_page2.dart';
 import 'home_page3.dart' hide SizeConfig, style_;
 import 'package:sanjeevika/view/widgets/common/side_bar.dart';
 import '../../../viewmodels/data_controller.dart';
-import '../../../utils/functions_uses.dart';
+import '../../../utils/ui_helpers.dart';
 import 'package:get/get.dart';
 import 'package:sanjeevika/services/patient_crud.dart';
 import 'package:sanjeevika/services/medicine_status_service.dart';

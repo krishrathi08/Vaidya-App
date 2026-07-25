@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sanjeevika/view/widgets/common/loading_screen.dart';
-import 'package:sanjeevika/view/screens/profile/yajurnew_information_form.dart';
+import 'package:sanjeevika/view/screens/profile/information_form_page.dart';
 import '../../../viewmodels/data_controller.dart';
 
 class GetStartedScreen extends StatefulWidget {

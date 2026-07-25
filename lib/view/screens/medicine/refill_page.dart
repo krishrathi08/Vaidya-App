@@ -2,7 +2,7 @@ import 'package:sanjeevika/config/app_config.dart';
 import 'package:flutter/material.dart';
 import 'package:sanjeevika/services/patient_crud.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../../../utils/functions_uses.dart';
+import '../../../utils/ui_helpers.dart';
 
 // Reusable Medicine Order Card Widget
 class MedicineOrderCard extends StatelessWidget {

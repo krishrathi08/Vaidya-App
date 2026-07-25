@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../utils/functions_uses.dart';
+import '../../../utils/ui_helpers.dart';
 import 'package:get/get.dart';
 
 import 'start_screen2.dart';

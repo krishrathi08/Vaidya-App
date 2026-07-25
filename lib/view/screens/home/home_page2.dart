@@ -4,7 +4,7 @@ import 'package:sanjeevika/view/screens/appointments/appointment_page.dart';
 import 'package:sanjeevika/view/screens/medicine/refill_page.dart';
 import 'package:sanjeevika/view/screens/chat/ai_chat_screen.dart';
 import 'package:sanjeevika/view/screens/emergency/emergency.dart';
-import 'package:sanjeevika/utils/functions_uses.dart';
+import 'package:sanjeevika/utils/ui_helpers.dart';
 import 'package:get/get.dart';
 
 class QuickAccessSection extends StatefulWidget {

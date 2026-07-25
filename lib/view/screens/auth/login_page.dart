@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sanjeevika/view/screens/onboarding/getstarted_screen.dart';
 import 'package:sanjeevika/view/widgets/common/loading_screen.dart';
-import '../../../utils/functions_uses.dart';
+import '../../../utils/ui_helpers.dart';
 import '../../../services/auth_functions.dart';
 import 'package:sanjeevika/viewmodels/data_controller.dart';
 import 'package:sanjeevika/services/user_session.dart'; // Updated import

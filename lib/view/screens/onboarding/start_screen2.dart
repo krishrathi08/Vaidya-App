@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'start_screen3.dart';
-import '../../../utils/functions_uses.dart';
+import '../../../utils/ui_helpers.dart';
 import 'package:get/get.dart';
 
 double size = SizeConfig.screenWidth;

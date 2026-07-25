@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sanjeevika/view/screens/auth/login_page.dart';
 
-import '../../../utils/functions_uses.dart';
+import '../../../utils/ui_helpers.dart';
 import 'package:get/get.dart';
 
 double size = SizeConfig.screenWidth;

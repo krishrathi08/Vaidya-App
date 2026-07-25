@@ -4,8 +4,8 @@ import 'package:sanjeevika/viewmodels/data_controller.dart';
 import 'package:sanjeevika/view/screens/emergency/emergency.dart';
 import 'package:sanjeevika/view/screens/auth/login_page.dart';
 import 'package:get/get.dart';
-import 'package:sanjeevika/view/screens/profile/yajurnew_information_form.dart';
-import 'package:sanjeevika/utils/functions_uses.dart';
+import 'package:sanjeevika/view/screens/profile/information_form_page.dart';
+import 'package:sanjeevika/utils/ui_helpers.dart';
 
 class CustomSideBar extends StatefulWidget {
   const CustomSideBar({super.key});
