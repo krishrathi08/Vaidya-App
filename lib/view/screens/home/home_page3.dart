@@ -1,33 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sanjeevika/services/patient_crud.dart';
+import '../../../utils/ui_helpers.dart';
 import '../../../viewmodels/data_controller.dart';
-
-class SizeConfig {
-  static late MediaQueryData _mediaQueryData;
-  static late double screenWidth;
-  static late double screenHeight;
-
-  static void init(BuildContext context) {
-    _mediaQueryData = MediaQuery.of(context);
-    screenWidth = _mediaQueryData.size.width * 0.95;
-    screenHeight = _mediaQueryData.size.height * 0.95;
-  }
-}
-
-TextStyle style_({
-  String fontFamily = 'Montserrat',
-  FontWeight fontWeight = FontWeight.w900,
-  double fontSize = 16.0,
-  Color color = Colors.black,
-}) {
-  return TextStyle(
-    fontFamily: fontFamily,
-    fontWeight: fontWeight,
-    fontSize: fontSize,
-    color: color,
-  );
-}
 
 class TodaysMedicationsSection extends StatefulWidget {
   const TodaysMedicationsSection({super.key});
