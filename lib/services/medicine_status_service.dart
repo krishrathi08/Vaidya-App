@@ -5,9 +5,10 @@ class MedicineStatusService {
   static const String _missedMedicinesKey = 'missedMedicines';
 
   /// Update medicine status based on current time
-  static String getMedicineStatus(Map<String, dynamic> timing) {
-    final now = DateTime.now();
-    final currentHour = now.hour;
+  /// [now] is injectable so the time windows can be tested.
+  static String getMedicineStatus(Map<String, dynamic> timing,
+      {DateTime? now}) {
+    final currentHour = (now ?? DateTime.now()).hour;
 
     bool morningTime = timing['morning'] == true;
     bool afternoonTime = timing['afternoon'] == true;
