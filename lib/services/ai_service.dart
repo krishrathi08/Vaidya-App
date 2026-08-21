@@ -33,7 +33,15 @@ class AiMessage {
 
 class SanjeevikaAIService {
   // Passed at build time: --dart-define=GEMINI_API_KEY=... (see AppConfig)
-  static const String _apiKey = AppConfig.geminiApiKey;
+  static const String _buildKey = AppConfig.geminiApiKey;
+
+  /// Test hooks: swap the HTTP client and the API key.
+  @visibleForTesting
+  static http.Client? clientOverride;
+  @visibleForTesting
+  static String? apiKeyOverride;
+
+  static String get _apiKey => apiKeyOverride ?? _buildKey;
   static const String _baseUrl =
       "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
 
@@ -126,6 +134,9 @@ class SanjeevikaAIService {
     
     If it may be urgent, calmly recommend calling a doctor or emergency service.""";
 
+  static const String notConfiguredMessage =
+      'The assistant is not set up in this build yet, so I cannot answer questions right now.';
+
   /// Start a fresh conversation (call when the chat screen opens).
   static void initializeConversation() {
     _conversationHistory.clear();
@@ -133,6 +144,7 @@ class SanjeevikaAIService {
 
   /// Main function to generate AI response with memory
   static Future<String> generateResponse(String userMessage) async {
+    if (!isApiKeyConfigured()) return notConfiguredMessage;
     try {
       // Add user message to history
       _conversationHistory.add(AiMessage(
@@ -157,7 +169,7 @@ class SanjeevikaAIService {
         });
       }
 
-      final response = await http
+      final response = await (clientOverride ?? http.Client())
           .post(
             Uri.parse('$_baseUrl?key=$_apiKey'),
             headers: {
