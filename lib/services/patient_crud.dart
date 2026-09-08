@@ -6,6 +6,10 @@ import 'package:sanjeevika/viewmodels/data_controller.dart';
 import 'package:get/get.dart';
 
 class PatientDatabase {
+  PatientDatabase({FirebaseFirestore? firestore})
+      : _db = firestore ?? FirebaseFirestore.instance;
+
+  final FirebaseFirestore _db;
   final data = Get.find<Datacontroller>();
   late String pid = data.patientId.value;
 
@@ -25,7 +29,7 @@ class PatientDatabase {
       profileData['lastModified'] = DateTime.now().toIso8601String();
 
       // Save to Firestore
-      await FirebaseFirestore.instance
+      await _db
           .collection('patients')
           .doc(pid)
           .set(profileData, SetOptions(merge: true));
@@ -53,7 +57,7 @@ class PatientDatabase {
       }
 
       // Try to get from Firestore first
-      DocumentSnapshot doc = await FirebaseFirestore.instance
+      DocumentSnapshot doc = await _db
           .collection('patients')
           .doc(pid)
           .get();
@@ -91,7 +95,7 @@ class PatientDatabase {
       updatedData['lastModified'] = DateTime.now().toIso8601String();
 
       // Update Firestore
-      await FirebaseFirestore.instance
+      await _db
           .collection('patients')
           .doc(pid)
           .set(updatedData, SetOptions(merge: true));
@@ -137,7 +141,7 @@ class PatientDatabase {
         return false;
       }
 
-      await FirebaseFirestore.instance.collection('patients').doc(pid).delete();
+      await _db.collection('patients').doc(pid).delete();
       await UserSession.clearUserSession();
 
       return true;
