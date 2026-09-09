@@ -24,15 +24,15 @@ class PatientDatabase {
         return false;
       }
 
-      // Add metadata
-      profileData['savedAt'] = FieldValue.serverTimestamp();
+      // Add metadata. The server timestamp is a FieldValue, which cannot be
+      // JSON-encoded, so it only goes to Firestore and not to the local copy.
       profileData['lastModified'] = DateTime.now().toIso8601String();
 
       // Save to Firestore
-      await _db
-          .collection('patients')
-          .doc(pid)
-          .set(profileData, SetOptions(merge: true));
+      await _db.collection('patients').doc(pid).set(
+        {...profileData, 'savedAt': FieldValue.serverTimestamp()},
+        SetOptions(merge: true),
+      );
 
       // Save to local storage
       await UserSession.saveProfileData(profileData);
@@ -63,7 +63,9 @@ class PatientDatabase {
           .get();
 
       if (doc.exists) {
-        Map<String, dynamic> firestoreData = doc.data() as Map<String, dynamic>;
+        // Timestamps are turned into strings so the data can be cached as JSON.
+        final firestoreData =
+            _jsonSafe(doc.data() as Map<String, dynamic>);
 
         // Save to local storage for offline access
         await UserSession.saveProfileData(firestoreData);
@@ -117,6 +119,20 @@ class PatientDatabase {
       debugPrint('Error updating patient profile: $e');
       return false;
     }
+  }
+
+  /// Converts Firestore Timestamps (recursively) to ISO strings.
+  Map<String, dynamic> _jsonSafe(Map<String, dynamic> source) {
+    dynamic convert(dynamic value) {
+      if (value is Timestamp) return value.toDate().toIso8601String();
+      if (value is Map) {
+        return value.map((k, v) => MapEntry(k.toString(), convert(v)));
+      }
+      if (value is List) return value.map(convert).toList();
+      return value;
+    }
+
+    return convert(source) as Map<String, dynamic>;
   }
 
   /// Helper method to deep merge maps
