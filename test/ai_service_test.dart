@@ -35,7 +35,8 @@ void main() {
     SanjeevikaAIService.clientOverride =
         MockClient((request) async => reply('Please drink water.'));
 
-    final answer = await SanjeevikaAIService.generateResponse('I have a headache');
+    final answer =
+        await SanjeevikaAIService.generateResponse('I have a headache');
 
     expect(answer, 'Please drink water.');
     final history = SanjeevikaAIService.getConversationHistory();
@@ -43,7 +44,8 @@ void main() {
     expect(history.first.content, 'I have a headache');
   });
 
-  test('sends the system prompt separately and the message only once', () async {
+  test('sends the system prompt separately and the message only once',
+      () async {
     late Map<String, dynamic> body;
     late Uri url;
     SanjeevikaAIService.clientOverride = MockClient((request) async {
@@ -61,7 +63,8 @@ void main() {
     expect(contents.first['parts'][0]['text'], 'hello');
   });
 
-  test('returns a friendly message and drops the turn on HTTP errors', () async {
+  test('returns a friendly message and drops the turn on HTTP errors',
+      () async {
     SanjeevikaAIService.clientOverride =
         MockClient((request) async => http.Response('{"error":"nope"}', 500));
 
@@ -72,7 +75,8 @@ void main() {
     expect(SanjeevikaAIService.getConversationHistory(), isEmpty);
   });
 
-  test('handles a reply with no candidates (blocked by safety filters)', () async {
+  test('handles a reply with no candidates (blocked by safety filters)',
+      () async {
     SanjeevikaAIService.clientOverride = MockClient(
         (request) async => http.Response(jsonEncode({'candidates': []}), 200));
 
@@ -115,7 +119,8 @@ void main() {
   });
 
   test('initializeConversation clears the history', () async {
-    SanjeevikaAIService.clientOverride = MockClient((request) async => reply('ok'));
+    SanjeevikaAIService.clientOverride =
+        MockClient((request) async => reply('ok'));
     await SanjeevikaAIService.generateResponse('hello');
     expect(SanjeevikaAIService.getMessageCount(), 2);
 

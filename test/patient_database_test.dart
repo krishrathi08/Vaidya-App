@@ -74,11 +74,15 @@ void main() {
       final profile = await db.getPatientProfile();
 
       expect(profile?['personalInfo']['bloodGroup'], 'O+');
-      expect((await UserSession.getLocalProfileData())?['personalInfo'], isNotNull);
+      expect((await UserSession.getLocalProfileData())?['personalInfo'],
+          isNotNull);
     });
 
-    test('falls back to local storage when Firestore has no document', () async {
-      await UserSession.saveProfileData({'personalInfo': {'name': 'Cached'}});
+    test('falls back to local storage when Firestore has no document',
+        () async {
+      await UserSession.saveProfileData({
+        'personalInfo': {'name': 'Cached'}
+      });
 
       final profile = await db.getPatientProfile();
 
@@ -102,7 +106,8 @@ void main() {
       });
 
       expect(ok, isTrue);
-      final doc = (await firestore.collection('patients').doc(pid).get()).data()!;
+      final doc =
+          (await firestore.collection('patients').doc(pid).get()).data()!;
       expect(doc['personalInfo']['name'], 'Asha V.');
       expect(doc['personalInfo']['bloodGroup'], 'O+');
       final local = (await UserSession.getLocalProfileData())!;
@@ -116,7 +121,8 @@ void main() {
 
       expect(await db.deletePatientProfile(), isTrue);
 
-      expect((await firestore.collection('patients').doc(pid).get()).exists, isFalse);
+      expect((await firestore.collection('patients').doc(pid).get()).exists,
+          isFalse);
       expect(await UserSession.hasValidSession(), isFalse);
     });
   });

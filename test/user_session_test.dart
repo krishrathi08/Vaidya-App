@@ -23,8 +23,10 @@ void main() {
     expect(await UserSession.getLocalProfileData(), isNull);
   });
 
-  test('saveUserSession stores the session and updates the controller', () async {
-    await UserSession.saveUserSession(patientId: 'SJVK123456', email: 'a@b.com');
+  test('saveUserSession stores the session and updates the controller',
+      () async {
+    await UserSession.saveUserSession(
+        patientId: 'SJVK123456', email: 'a@b.com');
 
     expect(await UserSession.hasValidSession(), isTrue);
     expect(await UserSession.getPatientId(), 'SJVK123456');
@@ -55,7 +57,8 @@ void main() {
     expect((await UserSession.getLocalProfileData())?['bloodGroup'], 'O+');
   });
 
-  test('clearUserSession removes everything and resets the patient id', () async {
+  test('clearUserSession removes everything and resets the patient id',
+      () async {
     await UserSession.saveUserSession(
       patientId: 'SJVK123456',
       email: 'a@b.com',
@@ -69,12 +72,14 @@ void main() {
     expect(data.patientId.value, '');
   });
 
-  test('a logged-in flag with an empty patient id is not a valid session', () async {
+  test('a logged-in flag with an empty patient id is not a valid session',
+      () async {
     mockPrefs({'isLoggedIn': true, 'patientId': ''});
     expect(await UserSession.hasValidSession(), isFalse);
   });
 
-  test('updateSessionEmail changes the stored and the in-memory email', () async {
+  test('updateSessionEmail changes the stored and the in-memory email',
+      () async {
     await UserSession.updateSessionEmail('new@b.com');
     expect(await UserSession.getUserEmail(), 'new@b.com');
     expect(data.patientEmail.value, 'new@b.com');

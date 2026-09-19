@@ -29,10 +29,12 @@ void main() {
   testWidgets('bot bubbles are left aligned and user bubbles right aligned',
       (tester) async {
     Future<CrossAxisAlignment> alignmentFor(bool isBot) async {
-      await tester.pumpWidget(
-          host(ChatMessage(text: 'x', isBot: isBot, time: '1:00')));
-      final column = tester.widget<Column>(find.descendant(
-          of: find.byType(ChatBubble), matching: find.byType(Column)).first);
+      await tester
+          .pumpWidget(host(ChatMessage(text: 'x', isBot: isBot, time: '1:00')));
+      final column = tester.widget<Column>(find
+          .descendant(
+              of: find.byType(ChatBubble), matching: find.byType(Column))
+          .first);
       return column.crossAxisAlignment;
     }
 

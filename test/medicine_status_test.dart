@@ -34,15 +34,19 @@ void main() {
     });
 
     test('no timing flags means pending', () {
-      expect(MedicineStatusService.getMedicineStatus({}, now: at(23)),
-          'pending');
+      expect(
+          MedicineStatusService.getMedicineStatus({}, now: at(23)), 'pending');
     });
   });
 
   group('missed medicine storage', () {
     setUp(() => mockPrefs());
 
-    final dose = {'medicine': 'Metformin', 'time': 'morning', 'date': '2026-06-01'};
+    final dose = {
+      'medicine': 'Metformin',
+      'time': 'morning',
+      'date': '2026-06-01'
+    };
 
     test('starts empty', () async {
       expect(await MedicineStatusService.getMissedMedicines(), isEmpty);
