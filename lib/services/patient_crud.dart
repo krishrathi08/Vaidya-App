@@ -6,10 +6,12 @@ import 'package:sanjeevika/viewmodels/data_controller.dart';
 import 'package:get/get.dart';
 
 class PatientDatabase {
-  PatientDatabase({FirebaseFirestore? firestore})
-      : _db = firestore ?? FirebaseFirestore.instance;
+  PatientDatabase({FirebaseFirestore? firestore}) : _injectedDb = firestore;
 
-  final FirebaseFirestore _db;
+  final FirebaseFirestore? _injectedDb;
+
+  // Looked up lazily so offline paths (and widget tests) never touch Firebase.
+  FirebaseFirestore get _db => _injectedDb ?? FirebaseFirestore.instance;
   final data = Get.find<Datacontroller>();
   late String pid = data.patientId.value;
 
