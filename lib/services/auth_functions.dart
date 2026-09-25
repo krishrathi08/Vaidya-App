@@ -41,7 +41,8 @@ Future<UserCredential?> signInWithGoogle() async {
 }
 
 class PhoneAuthService {
-  final FirebaseAuth _auth = FirebaseAuth.instance;
+  // Looked up lazily so creating the service does not require Firebase.
+  FirebaseAuth get _auth => FirebaseAuth.instance;
 
   Future<void> verifyPhoneNumber({
     required String phoneNumber,
