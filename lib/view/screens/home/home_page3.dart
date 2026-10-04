@@ -34,7 +34,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
     }
   }
 
-  List<Color> green_color = [
+  List<Color> greenColors = [
     Color(0xffC6FFAA),
     Color(0xffDBFFC3),
     Color(0xffF1FFDC),
@@ -44,7 +44,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
     Color(0xffC9FF8F),
   ];
 
-  List<Color> blue_color = [
+  List<Color> blueColors = [
     Color(0xffB4FFF5),
     Color(0xffA8FFCE),
     Color(0xffCCFEFF),
@@ -54,7 +54,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
     Color(0xffBEFFE4),
   ];
 
-  List<Color> red_color = [
+  List<Color> redColors = [
     Color(0xffFFC8C8),
     Color(0xffFFD7C7),
     Color(0xffFFCECE),
@@ -138,7 +138,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
             height: width * 0.4,
             margin: EdgeInsets.symmetric(horizontal: width * 0.02),
             decoration: BoxDecoration(
-              gradient: LinearGradient(colors: green_color),
+              gradient: LinearGradient(colors: greenColors),
               borderRadius: BorderRadius.circular(width * 0.04),
               boxShadow: [
                 BoxShadow(
@@ -189,10 +189,10 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
                   width * 0.82,
                   0.6,
                   medications[2]['status'] == 'taken'
-                      ? green_color
+                      ? greenColors
                       : medications[2]['status'] == 'pending'
-                          ? blue_color
-                          : red_color,
+                          ? blueColors
+                          : redColors,
                 ),
               ),
             if (medications.length > 1)
@@ -209,10 +209,10 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
                   width * 0.85,
                   0.8,
                   medications[1]['status'] == 'taken'
-                      ? green_color
+                      ? greenColors
                       : medications[1]['status'] == 'pending'
-                          ? blue_color
-                          : red_color,
+                          ? blueColors
+                          : redColors,
                 ),
               ),
             if (medications.isNotEmpty)
@@ -229,10 +229,10 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
                   width * 0.88,
                   1.0,
                   medications[0]['status'] == 'taken'
-                      ? green_color
+                      ? greenColors
                       : medications[0]['status'] == 'pending'
-                          ? blue_color
-                          : red_color,
+                          ? blueColors
+                          : redColors,
                 ),
               ),
           ],
@@ -474,7 +474,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
 
       switch (medication['status']) {
         case 'taken':
-          colors = green_color;
+          colors = greenColors;
           statusText = 'TAKEN';
           buttonText = 'TAKEN';
           buttontextcolor = Color(0xff205100);
@@ -482,7 +482,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
           buttonfillcolor = Color(0xffF2FFEC);
           break;
         case 'pending':
-          colors = blue_color;
+          colors = blueColors;
           statusText = 'TAP TO';
           buttonText = 'TAKE NOW';
           buttontextcolor = Color(0xff00929A);
@@ -490,7 +490,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
           buttonfillcolor = Color(0xffEAFDFF);
           break;
         case 'missed':
-          colors = red_color;
+          colors = redColors;
           statusText = 'MISSED';
           buttonText = 'MISSED';
           buttontextcolor = Color(0xffFF0004);

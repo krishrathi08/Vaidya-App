@@ -231,8 +231,9 @@ class _LoginPageState extends State<LoginPage> {
                         validator: (value) {
                           if (value == null || value.isEmpty) {
                             return 'Please enter phone number';
-                          } else if (value.toString().length != 10)
+                          } else if (value.length != 10) {
                             return "Please enter a valid phone number";
+                          }
                           return null;
                         },
                       ),

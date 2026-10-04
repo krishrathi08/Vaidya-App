@@ -328,7 +328,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
       child: Column(
         children: [
           TextFormField(
-            controller: _controllers['name']!,
+            controller: _controllers['name'],
             enabled: _isEditing,
             style: style_(fontSize: width * 0.04),
             decoration: InputDecoration(
@@ -353,7 +353,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
             children: [
               Expanded(
                 child: TextFormField(
-                  controller: _controllers['age']!,
+                  controller: _controllers['age'],
                   enabled: _isEditing,
                   keyboardType: TextInputType.number,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -411,7 +411,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
           ),
           SizedBox(height: height * 0.02),
           TextFormField(
-            controller: _controllers['dob']!,
+            controller: _controllers['dob'],
             enabled: _isEditing,
             readOnly: true,
             style: style_(fontSize: width * 0.04),
@@ -493,7 +493,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
       child: Column(
         children: [
           TextFormField(
-            controller: _controllers['email']!,
+            controller: _controllers['email'],
             enabled: _isEditing,
             keyboardType: TextInputType.emailAddress,
             style: style_(fontSize: width * 0.04),
@@ -516,7 +516,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
           ),
           SizedBox(height: height * 0.02),
           TextFormField(
-            controller: _controllers['mobile']!,
+            controller: _controllers['mobile'],
             enabled: _isEditing,
             keyboardType: TextInputType.phone,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -534,7 +534,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
           ),
           SizedBox(height: height * 0.02),
           TextFormField(
-            controller: _controllers['address']!,
+            controller: _controllers['address'],
             enabled: _isEditing,
             maxLines: 3,
             style: style_(fontSize: width * 0.04),
