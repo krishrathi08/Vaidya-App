@@ -16,7 +16,7 @@ void main() async {
     DeviceOrientation.portraitUp,
   ]);
   Get.put(Datacontroller());
-  runApp(Myapp());
+  runApp(const Myapp());
 }
 
 class Myapp extends StatelessWidget {
@@ -32,7 +32,7 @@ class Myapp extends StatelessWidget {
         double measuretxt = MediaQuery.of(context).size.width * 0.95;
         Get.find<Datacontroller>().setSize(measuretxt);
 
-        return SplashScreen();
+        return const SplashScreen();
       }),
     );
   }

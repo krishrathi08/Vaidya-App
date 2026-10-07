@@ -24,7 +24,7 @@ class _StartScreen2State extends State<StartScreen2> {
     return Scaffold(
       body: Container(
         width: double.infinity,
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.center,
@@ -37,13 +37,13 @@ class _StartScreen2State extends State<StartScreen2> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Spacer(flex: 3),
+            const Spacer(flex: 3),
 
             // Logo Circle with Image
             Container(
               width: size / 3,
               padding: EdgeInsets.all(size / 35),
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                   shape: BoxShape.circle, color: Colors.transparent),
               child: Image.asset(
                 'assets/images/comment.png',
@@ -62,7 +62,7 @@ class _StartScreen2State extends State<StartScreen2> {
                 style:
                     style_(fontSize: size / 25, fontWeight: FontWeight.w400)),
 
-            Spacer(),
+            const Spacer(),
 
             // Dots Indicator
             Row(
@@ -81,12 +81,12 @@ class _StartScreen2State extends State<StartScreen2> {
               padding: EdgeInsets.only(bottom: size / 2),
               child: ElevatedButton(
                 onPressed: () {
-                  Get.off(StartScreen3(),
+                  Get.off(const StartScreen3(),
                       transition: Transition.rightToLeft,
-                      duration: Duration(milliseconds: 350));
+                      duration: const Duration(milliseconds: 350));
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Color(0xFF4CAF50),
+                  backgroundColor: const Color(0xFF4CAF50),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(size / 5),
                   ),
@@ -118,7 +118,7 @@ class _StartScreen2State extends State<StartScreen2> {
       margin: EdgeInsets.symmetric(horizontal: size / 70),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: isActive ? Color(0xFF4CAF50) : Colors.grey[300],
+        color: isActive ? const Color(0xFF4CAF50) : Colors.grey[300],
       ),
     );
   }

@@ -186,7 +186,7 @@ class _CustomSideBarState extends State<CustomSideBar> {
               icon: Icons.edit,
               title: 'Edit Patient Details',
               onTap: () => Get.to(
-                InformationForm(),
+                const InformationForm(),
                 transition: Transition.leftToRight,
                 duration: const Duration(milliseconds: 350),
               ),
@@ -195,7 +195,7 @@ class _CustomSideBarState extends State<CustomSideBar> {
               icon: Icons.chat_bubble_outline,
               title: 'AI Assistant',
               onTap: () => Get.to(
-                AiPage(),
+                const AiPage(),
                 transition: Transition.leftToRight,
                 duration: const Duration(milliseconds: 350),
               ),
@@ -204,7 +204,7 @@ class _CustomSideBarState extends State<CustomSideBar> {
               icon: Icons.emergency_rounded,
               title: 'Emergency Contacts',
               onTap: () => Get.to(
-                EmergencyPage(),
+                const EmergencyPage(),
                 transition: Transition.leftToRight,
               ),
             ),
@@ -236,7 +236,7 @@ class _CustomSideBarState extends State<CustomSideBar> {
                 style: TextStyle(
                   fontWeight: FontWeight.w500,
                   fontFamily: 'Montserrat',
-                  color: Color(0xff005014),
+                  color: const Color(0xff005014),
                   fontSize: width * 0.04,
                 ),
               )
@@ -487,7 +487,7 @@ class _CustomSideBarState extends State<CustomSideBar> {
     debugPrint('User logged out successfully');
 
     // Navigate to login page and clear all previous routes
-    Get.offAll(() => LoginPage());
+    Get.offAll(() => const LoginPage());
 
     // Show success message
     ScaffoldMessenger.of(context).showSnackBar(

@@ -72,7 +72,7 @@ class _HomePageState extends State<HomePage> {
         appBar: _buildAppBar(width, height),
         drawer: const CustomSideBar(),
         body: Container(
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             gradient: LinearGradient(
               colors: [Color(0xffD7F3B8), Color(0xffffffff)],
               begin: Alignment.topCenter,
@@ -80,7 +80,7 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
           child: SingleChildScrollView(
-            physics: BouncingScrollPhysics(),
+            physics: const BouncingScrollPhysics(),
             padding: EdgeInsets.symmetric(
               horizontal: width * 0.04,
               vertical: height * 0.01,
@@ -101,9 +101,9 @@ class _HomePageState extends State<HomePage> {
                   }),
 
                 // Your original components - keeping them exactly as they were
-                TodaysMedicationsSection(),
+                const TodaysMedicationsSection(),
                 SizedBox(height: height * 0.03),
-                QuickAccessSection(),
+                const QuickAccessSection(),
                 SizedBox(height: width * 0.4),
               ],
             ),
@@ -128,7 +128,7 @@ class _HomePageState extends State<HomePage> {
         ),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(width * 0.067),
-          gradient: LinearGradient(
+          gradient: const LinearGradient(
             colors: [
               Color(0xffFFCBCB),
               Color(0xffFFE6D1),
@@ -149,7 +149,7 @@ class _HomePageState extends State<HomePage> {
                   children: [
                     Icon(
                       Icons.notifications_none,
-                      color: Color(0xffA00000),
+                      color: const Color(0xffA00000),
                       size: width * 0.063,
                     ),
                     SizedBox(width: width * 0.004),
@@ -167,7 +167,7 @@ class _HomePageState extends State<HomePage> {
                   onTap: () => _dismissMissedMedicine(index),
                   child: Icon(
                     Icons.close,
-                    color: Color(0xff820707),
+                    color: const Color(0xff820707),
                     size: width * 0.063,
                   ),
                 ),
@@ -202,7 +202,7 @@ class _HomePageState extends State<HomePage> {
           Text(
             'Vaidya',
             style: style_(
-              color: Color(0xFF005014),
+              color: const Color(0xFF005014),
               fontWeight: FontWeight.w900,
               fontSize: width * 0.06,
             ),
@@ -242,9 +242,9 @@ class _HomePageState extends State<HomePage> {
   Widget _buildUserProfile(double width, double height) {
     return GestureDetector(
       onTap: () {
-        Get.to(MyProfilePage(),
+        Get.to(const MyProfilePage(),
             transition: Transition.rightToLeft,
-            duration: Duration(milliseconds: 300));
+            duration: const Duration(milliseconds: 300));
       },
       child: Container(
         height: width * 0.11, // Reduced from 0.12 to 0.08 (8% of screen width)
@@ -270,7 +270,7 @@ class _HomePageState extends State<HomePage> {
               backgroundColor: Colors.white,
               child: Icon(
                 Icons.person,
-                color: Color(0XFF005014),
+                color: const Color(0XFF005014),
                 size: width *
                     0.03, // Reduced from 0.035 to 0.025 (2.5% of screen width)
               ),
@@ -284,7 +284,7 @@ class _HomePageState extends State<HomePage> {
                         ? data.patientId.value
                         : 'SJVK-LOADING',
                     style: style_(
-                      color: Color(0xFF005014),
+                      color: const Color(0xFF005014),
                       fontWeight: FontWeight.w900,
                       fontSize: width *
                           0.035, // Reduced from 0.045 to 0.032 (3.2% of screen width)

@@ -24,7 +24,7 @@ class _StartScreen3State extends State<StartScreen3> {
     return Scaffold(
       body: Container(
         width: double.infinity,
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.center,
@@ -37,13 +37,13 @@ class _StartScreen3State extends State<StartScreen3> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Spacer(flex: 3),
+            const Spacer(flex: 3),
 
             // Logo Circle with Image
             Container(
               width: size / 3,
               padding: EdgeInsets.all(size / 35),
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 shape: BoxShape.circle,
               ),
               child: Image.asset(
@@ -64,7 +64,7 @@ class _StartScreen3State extends State<StartScreen3> {
                 style:
                     style_(fontSize: size / 25, fontWeight: FontWeight.w400)),
 
-            Spacer(),
+            const Spacer(),
 
             // Dots Indicator
             Row(
@@ -83,9 +83,9 @@ class _StartScreen3State extends State<StartScreen3> {
               padding: EdgeInsets.only(bottom: size / 2),
               child: ElevatedButton(
                 onPressed: () {
-                  Get.off(LoginPage(),
+                  Get.off(const LoginPage(),
                       transition: Transition.zoom,
-                      duration: Duration(milliseconds: 350));
+                      duration: const Duration(milliseconds: 350));
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.red,

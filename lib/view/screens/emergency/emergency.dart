@@ -51,7 +51,7 @@ class _EmergencyPageState extends State<EmergencyPage> {
     } else {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not launch dialer')),
+        const SnackBar(content: Text('Could not launch dialer')),
       );
     }
   }
@@ -108,7 +108,7 @@ class _EmergencyPageState extends State<EmergencyPage> {
                     color: Colors.red[600], size: width * 0.06),
                 SizedBox(width: width * 0.02),
                 Image(
-                  image: AssetImage("assets/images/q.png"),
+                  image: const AssetImage("assets/images/q.png"),
                   width: width * 0.038,
                 ),
                 Text(
@@ -169,7 +169,7 @@ class _EmergencyPageState extends State<EmergencyPage> {
             ),
             SizedBox(height: height * 0.02),
             if (isLoading)
-              Center(
+              const Center(
                 child: CircularProgressIndicator(
                   valueColor: AlwaysStoppedAnimation<Color>(Colors.red),
                 ),

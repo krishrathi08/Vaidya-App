@@ -51,13 +51,13 @@ class _MyMedicinePageState extends State<MyMedicinePage> {
             color: Colors.white,
           ),
         ),
-        backgroundColor: Color(0xff20C65D),
+        backgroundColor: const Color(0xff20C65D),
         elevation: 0,
         iconTheme: IconThemeData(color: Colors.green.shade900),
       ),
       body: SafeArea(
         child: Container(
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.center,
@@ -70,7 +70,7 @@ class _MyMedicinePageState extends State<MyMedicinePage> {
           child: Form(
             key: _formKey,
             child: SingleChildScrollView(
-              physics: BouncingScrollPhysics(),
+              physics: const BouncingScrollPhysics(),
               padding: EdgeInsets.all(width * 0.04),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -95,7 +95,7 @@ class _MyMedicinePageState extends State<MyMedicinePage> {
                     child: ElevatedButton(
                       onPressed: _submitForm,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Color(0xff20C65D),
+                        backgroundColor: const Color(0xff20C65D),
                         foregroundColor: Colors.white,
                         padding: EdgeInsets.symmetric(
                           horizontal: width * 0.1,
@@ -173,7 +173,7 @@ class _MyMedicinePageState extends State<MyMedicinePage> {
             ),
           ),
           style: ElevatedButton.styleFrom(
-            backgroundColor: Color(0xff20C65D),
+            backgroundColor: const Color(0xff20C65D),
             foregroundColor: Colors.white,
             elevation: 3,
             padding: EdgeInsets.symmetric(
@@ -199,7 +199,7 @@ class _MyMedicinePageState extends State<MyMedicinePage> {
             color: Colors.grey.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 5,
-            offset: Offset(0, 2),
+            offset: const Offset(0, 2),
           ),
         ],
       ),
@@ -219,7 +219,7 @@ class _MyMedicinePageState extends State<MyMedicinePage> {
               ),
               if (_diseases.length > 1)
                 IconButton(
-                  icon: Icon(Icons.delete_outline, color: Colors.red),
+                  icon: const Icon(Icons.delete_outline, color: Colors.red),
                   onPressed: () => _removeDisease(index),
                 ),
             ],
@@ -234,7 +234,7 @@ class _MyMedicinePageState extends State<MyMedicinePage> {
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(width * 0.03),
-                borderSide: BorderSide(
+                borderSide: const BorderSide(
                   width: 2,
                   color: Colors.green,
                 ),
@@ -290,7 +290,7 @@ class _MyMedicinePageState extends State<MyMedicinePage> {
               ),
             ),
             style: ElevatedButton.styleFrom(
-              backgroundColor: Color(0xff257CFF),
+              backgroundColor: const Color(0xff257CFF),
               foregroundColor: Colors.white,
               elevation: 3,
               padding: EdgeInsets.symmetric(
@@ -350,7 +350,7 @@ class _MyMedicinePageState extends State<MyMedicinePage> {
                         fontSize: width * 0.035, color: Colors.grey.shade700),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(width * 0.025),
-                      borderSide: BorderSide(
+                      borderSide: const BorderSide(
                         width: 2,
                         color: Colors.green,
                       ),
@@ -383,7 +383,7 @@ class _MyMedicinePageState extends State<MyMedicinePage> {
                         fontSize: width * 0.035, color: Colors.grey.shade700),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(width * 0.025),
-                      borderSide: BorderSide(
+                      borderSide: const BorderSide(
                         width: 2,
                         color: Colors.green,
                       ),
@@ -582,7 +582,7 @@ class _MyMedicinePageState extends State<MyMedicinePage> {
 
       // Show success message
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        const SnackBar(
           content: Text('Medicines saved successfully!'),
           backgroundColor: Colors.green,
         ),

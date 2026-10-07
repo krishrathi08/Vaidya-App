@@ -58,7 +58,7 @@ class MedicineOrderCard extends StatelessWidget {
             Container(
               width: width * 0.1,
               height: width * 0.1,
-              constraints: BoxConstraints(
+              constraints: const BoxConstraints(
                 minWidth: 35,
                 maxWidth: 50,
                 minHeight: 35,

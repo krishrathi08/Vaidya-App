@@ -189,7 +189,7 @@ class _InformationFormState extends State<InformationForm> {
       SnackBar(
         content: Text(message),
         backgroundColor: Colors.orange,
-        duration: Duration(seconds: 3),
+        duration: const Duration(seconds: 3),
       ),
     );
   }
@@ -262,7 +262,7 @@ class _InformationFormState extends State<InformationForm> {
 
           if (!mounted) return;
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
+            const SnackBar(
               content: Text('Information saved successfully!'),
               backgroundColor: Colors.green,
             ),
@@ -276,7 +276,7 @@ class _InformationFormState extends State<InformationForm> {
         debugPrint('Error submitting form: $e');
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          const SnackBar(
             content: Text('Error saving information. Please try again.'),
             backgroundColor: Colors.red,
           ),
@@ -571,7 +571,7 @@ class _InformationFormState extends State<InformationForm> {
               color: Colors.white,
             ),
           ),
-          backgroundColor: Color(0xff20C65D),
+          backgroundColor: const Color(0xff20C65D),
           elevation: 0,
           iconTheme: IconThemeData(color: Colors.green.shade900),
         ),
@@ -579,10 +579,10 @@ class _InformationFormState extends State<InformationForm> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              CircularProgressIndicator(
+              const CircularProgressIndicator(
                 valueColor: AlwaysStoppedAnimation<Color>(Color(0xff20C65D)),
               ),
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
               Text(
                 'Loading your information...',
                 style: TextStyle(
@@ -621,13 +621,13 @@ class _InformationFormState extends State<InformationForm> {
             color: Colors.white,
           ),
         ),
-        backgroundColor: Color(0xff20C65D),
+        backgroundColor: const Color(0xff20C65D),
         elevation: 0,
         iconTheme: IconThemeData(color: Colors.green.shade900),
       ),
       body: SafeArea(
         child: Container(
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
               gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.center,
@@ -638,7 +638,7 @@ class _InformationFormState extends State<InformationForm> {
           child: Form(
             key: _formKey,
             child: SingleChildScrollView(
-              physics: BouncingScrollPhysics(),
+              physics: const BouncingScrollPhysics(),
               padding: EdgeInsets.all(size / 20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -672,7 +672,7 @@ class _InformationFormState extends State<InformationForm> {
                     child: ElevatedButton(
                       onPressed: _submitForm,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Color(0xff20C65D),
+                        backgroundColor: const Color(0xff20C65D),
                         foregroundColor: Colors.white,
                         padding: EdgeInsets.symmetric(
                             horizontal: size / 10, vertical: size / 30),
@@ -745,7 +745,7 @@ class _InformationFormState extends State<InformationForm> {
             decoration: InputDecoration(
               focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(size / 30),
-                  borderSide: BorderSide(
+                  borderSide: const BorderSide(
                     width: 2,
                     color: Colors.green,
                   )),
@@ -777,7 +777,7 @@ class _InformationFormState extends State<InformationForm> {
               labelText: 'Blood Group *',
               focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(size / 30),
-                  borderSide: BorderSide(
+                  borderSide: const BorderSide(
                     width: 2,
                     color: Colors.green,
                   )),
@@ -819,7 +819,7 @@ class _InformationFormState extends State<InformationForm> {
               prefixIcon: Icon(Icons.phone, size: size / 15),
               focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(size / 30),
-                  borderSide: BorderSide(
+                  borderSide: const BorderSide(
                     width: 2,
                     color: Colors.green,
                   )),
@@ -858,7 +858,7 @@ class _InformationFormState extends State<InformationForm> {
               ),
               focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(size / 30),
-                  borderSide: BorderSide(
+                  borderSide: const BorderSide(
                     width: 2,
                     color: Colors.green,
                   )),
@@ -909,7 +909,7 @@ class _InformationFormState extends State<InformationForm> {
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: size / 25),
           ),
           style: ElevatedButton.styleFrom(
-            backgroundColor: Color(0xff20C65D),
+            backgroundColor: const Color(0xff20C65D),
             foregroundColor: Colors.white,
             elevation: 3,
           ),
@@ -930,7 +930,7 @@ class _InformationFormState extends State<InformationForm> {
             color: Colors.grey.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 5,
-            offset: Offset(0, 2),
+            offset: const Offset(0, 2),
           ),
         ],
       ),
@@ -950,7 +950,7 @@ class _InformationFormState extends State<InformationForm> {
               ),
               if (_diseases.length > 1)
                 IconButton(
-                  icon: Icon(Icons.delete_outline, color: Colors.red),
+                  icon: const Icon(Icons.delete_outline, color: Colors.red),
                   onPressed: () => _removeDisease(index),
                 ),
             ],
@@ -965,7 +965,7 @@ class _InformationFormState extends State<InformationForm> {
               ),
               focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(size / 30),
-                  borderSide: BorderSide(
+                  borderSide: const BorderSide(
                     width: 2,
                     color: Colors.green,
                   )),
@@ -1013,7 +1013,7 @@ class _InformationFormState extends State<InformationForm> {
                   TextStyle(fontWeight: FontWeight.bold, fontSize: size / 25),
             ),
             style: ElevatedButton.styleFrom(
-              backgroundColor: Color(0xff257CFF),
+              backgroundColor: const Color(0xff257CFF),
               foregroundColor: Colors.white,
               elevation: 3,
             ),
@@ -1066,7 +1066,7 @@ class _InformationFormState extends State<InformationForm> {
                     labelStyle: TextStyle(fontSize: size / 25),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(size / 35),
-                      borderSide: BorderSide(
+                      borderSide: const BorderSide(
                         width: 2,
                         color: Colors.green,
                       ),
@@ -1076,7 +1076,7 @@ class _InformationFormState extends State<InformationForm> {
                       borderSide: BorderSide(color: Colors.grey.shade300),
                     ),
                     contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
@@ -1096,7 +1096,7 @@ class _InformationFormState extends State<InformationForm> {
                     labelStyle: TextStyle(fontSize: size / 25),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(size / 35),
-                      borderSide: BorderSide(
+                      borderSide: const BorderSide(
                         width: 2,
                         color: Colors.green,
                       ),
@@ -1106,7 +1106,7 @@ class _InformationFormState extends State<InformationForm> {
                       borderSide: BorderSide(color: Colors.grey.shade300),
                     ),
                     contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
@@ -1252,7 +1252,7 @@ class _InformationFormState extends State<InformationForm> {
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: size / 25),
           ),
           style: ElevatedButton.styleFrom(
-            backgroundColor: Color(0xffFF4444),
+            backgroundColor: const Color(0xffFF4444),
             foregroundColor: Colors.white,
             elevation: 3,
           ),
@@ -1306,7 +1306,7 @@ class _InformationFormState extends State<InformationForm> {
             decoration: InputDecoration(
               focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(size / 30),
-                  borderSide: BorderSide(
+                  borderSide: const BorderSide(
                     width: 2,
                     color: Colors.green,
                   )),
@@ -1317,7 +1317,7 @@ class _InformationFormState extends State<InformationForm> {
                 borderRadius: BorderRadius.circular(size / 30),
                 borderSide: BorderSide(color: Colors.grey.shade300),
               ),
-              prefixIcon: Icon(Icons.person_outline),
+              prefixIcon: const Icon(Icons.person_outline),
             ),
             validator: (value) {
               if (value == null || value.isEmpty) {
@@ -1333,7 +1333,7 @@ class _InformationFormState extends State<InformationForm> {
             decoration: InputDecoration(
               focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(size / 30),
-                  borderSide: BorderSide(
+                  borderSide: const BorderSide(
                     width: 2,
                     color: Colors.green,
                   )),
@@ -1344,7 +1344,7 @@ class _InformationFormState extends State<InformationForm> {
                 borderRadius: BorderRadius.circular(size / 30),
                 borderSide: BorderSide(color: Colors.grey.shade300),
               ),
-              prefixIcon: Icon(Icons.phone_outlined),
+              prefixIcon: const Icon(Icons.phone_outlined),
             ),
             validator: (value) {
               if (value == null || value.isEmpty) {
@@ -1438,7 +1438,7 @@ class EmergencyContact {
 void navigateWithLoading() async {
   // Show the loading screen as a full dialog
   Get.dialog(
-    LoadingScreen(),
+    const LoadingScreen(),
     barrierDismissible: false,
   );
 
@@ -1448,6 +1448,6 @@ void navigateWithLoading() async {
   // Close the loading dialog
   Get.back();
 
-  Get.offAll(() => HomePage(),
-      transition: Transition.fade, duration: Duration(milliseconds: 350));
+  Get.offAll(() => const HomePage(),
+      transition: Transition.fade, duration: const Duration(milliseconds: 350));
 }

@@ -152,7 +152,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
                 valueColor:
                     AlwaysStoppedAnimation<Color>(Colors.green.shade600),
               ),
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
               Text(
                 'Loading your profile...',
                 style: TextStyle(
@@ -246,7 +246,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
                   color: Colors.grey.withValues(alpha: 0.3),
                   spreadRadius: 2,
                   blurRadius: 8,
-                  offset: Offset(0, 2),
+                  offset: const Offset(0, 2),
                 ),
               ],
             ),
@@ -321,7 +321,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
             color: Colors.grey.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 5,
-            offset: Offset(0, 2),
+            offset: const Offset(0, 2),
           ),
         ],
       ),
@@ -486,7 +486,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
             color: Colors.grey.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 5,
-            offset: Offset(0, 2),
+            offset: const Offset(0, 2),
           ),
         ],
       ),
@@ -576,7 +576,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
                 ? SizedBox(
                     height: width * 0.05,
                     width: width * 0.05,
-                    child: CircularProgressIndicator(
+                    child: const CircularProgressIndicator(
                       valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
                       strokeWidth: 2,
                     ),
@@ -752,7 +752,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
       builder: (context, child) {
         return Theme(
           data: Theme.of(context).copyWith(
-            colorScheme: ColorScheme.light(primary: Colors.green),
+            colorScheme: const ColorScheme.light(primary: Colors.green),
           ),
           child: child!,
         );

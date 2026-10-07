@@ -27,7 +27,7 @@ class _LoadingScreenState extends State<LoadingScreen> {
         body: Stack(
           children: [
             Container(
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
@@ -53,7 +53,7 @@ class _LoadingScreenState extends State<LoadingScreen> {
                   textAlign: TextAlign.left,
                   '"Bringing wellness\n to your fingertips..."',
                   style: TextStyle(
-                    color: Color(0xFF005014),
+                    color: const Color(0xFF005014),
                     fontWeight: FontWeight.w600,
                     fontSize: size / 18,
                   ),

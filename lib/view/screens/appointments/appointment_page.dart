@@ -43,21 +43,21 @@ class AppointmentPage extends StatelessWidget {
             Expanded(
               child: ListView(
                 children: [
-                  AppointmentCard(
+                  const AppointmentCard(
                     doctorName: 'Dr. Matteo Romano',
                     specialty: 'Cardiologist',
                     nextAppointment: '5 June , 2025',
                     lastVisited: '15 May , 2025',
                   ),
                   const SizedBox(height: 16),
-                  AppointmentCard(
+                  const AppointmentCard(
                     doctorName: 'Dr. Matteo Romano',
                     specialty: 'Cardiologist',
                     nextAppointment: '5 June , 2025',
                     lastVisited: '15 May , 2025',
                   ),
                   const SizedBox(height: 16),
-                  AppointmentCard(
+                  const AppointmentCard(
                     doctorName: 'Dr. Matteo Romano',
                     specialty: 'Cardiologist',
                     nextAppointment: '5 June , 2025',

@@ -115,7 +115,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
 
 void navigateWithLoading() async {
   Get.dialog(
-    LoadingScreen(),
+    const LoadingScreen(),
     barrierDismissible: false,
   );
 
@@ -124,7 +124,7 @@ void navigateWithLoading() async {
   Get.back();
 
   Get.to(
-    () => InformationForm(),
+    () => const InformationForm(),
     transition: Transition.rightToLeft,
     duration: const Duration(milliseconds: 350),
   );

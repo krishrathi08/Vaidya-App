@@ -26,7 +26,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
       });
       Navigator.pop(context);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        const SnackBar(
           content: Text('Medicine marked as taken!'),
           backgroundColor: Colors.green,
         ),
@@ -35,34 +35,34 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
   }
 
   List<Color> greenColors = [
-    Color(0xffC6FFAA),
-    Color(0xffDBFFC3),
-    Color(0xffF1FFDC),
-    Color(0xffEDFFC2),
-    Color(0xffDFFFCF),
-    Color(0xffD3FFC5),
-    Color(0xffC9FF8F),
+    const Color(0xffC6FFAA),
+    const Color(0xffDBFFC3),
+    const Color(0xffF1FFDC),
+    const Color(0xffEDFFC2),
+    const Color(0xffDFFFCF),
+    const Color(0xffD3FFC5),
+    const Color(0xffC9FF8F),
   ];
 
   List<Color> blueColors = [
-    Color(0xffB4FFF5),
-    Color(0xffA8FFCE),
-    Color(0xffCCFEFF),
-    Color(0xffB1FFD9),
-    Color(0xffC0F8EF),
-    Color(0xffC7FFF0),
-    Color(0xffBEFFE4),
+    const Color(0xffB4FFF5),
+    const Color(0xffA8FFCE),
+    const Color(0xffCCFEFF),
+    const Color(0xffB1FFD9),
+    const Color(0xffC0F8EF),
+    const Color(0xffC7FFF0),
+    const Color(0xffBEFFE4),
   ];
 
   List<Color> redColors = [
-    Color(0xffFFC8C8),
-    Color(0xffFFD7C7),
-    Color(0xffFFCECE),
-    Color(0xffFFDAC9),
-    Color(0xffFFD7CC),
-    Color(0xffFFE5DA),
-    Color(0xffFFE6E6),
-    Color(0xffFFB8B8),
+    const Color(0xffFFC8C8),
+    const Color(0xffFFD7C7),
+    const Color(0xffFFCECE),
+    const Color(0xffFFDAC9),
+    const Color(0xffFFD7CC),
+    const Color(0xffFFE5DA),
+    const Color(0xffFFE6E6),
+    const Color(0xffFFB8B8),
   ];
 
   @override
@@ -127,7 +127,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
           Container(
             height: width * 0.4,
             margin: EdgeInsets.symmetric(horizontal: width * 0.02),
-            child: Center(
+            child: const Center(
               child: CircularProgressIndicator(
                 valueColor: AlwaysStoppedAnimation<Color>(Colors.green),
               ),
@@ -144,7 +144,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.1),
                   blurRadius: 4,
-                  offset: Offset(0, 2),
+                  offset: const Offset(0, 2),
                 ),
               ],
             ),
@@ -268,7 +268,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.1),
               blurRadius: 4,
-              offset: Offset(0, 2),
+              offset: const Offset(0, 2),
             ),
           ],
         ),
@@ -326,7 +326,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
                     style: style_(
                       fontSize: width * 0.035,
                       fontWeight: FontWeight.w900,
-                      color: Color(0xff08009C),
+                      color: const Color(0xff08009C),
                     ),
                   ),
                   SizedBox(height: height * 0.005),
@@ -335,7 +335,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
                     style: style_(
                       fontSize: width * 0.035,
                       fontWeight: FontWeight.w900,
-                      color: Color(0xff004B79),
+                      color: const Color(0xff004B79),
                     ),
                   ),
                 ],
@@ -346,17 +346,17 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
               height: width * 0.25,
               decoration: BoxDecoration(
                 color: status == 'taken'
-                    ? Color(0xffF2FFEC)
+                    ? const Color(0xffF2FFEC)
                     : status == 'missed'
-                        ? Color(0xffFFF6F6)
-                        : Color(0xffEAFDFF),
+                        ? const Color(0xffFFF6F6)
+                        : const Color(0xffEAFDFF),
                 borderRadius: BorderRadius.circular(width * 0.05),
                 border: Border.all(
                     color: status == 'taken'
-                        ? Color(0xff73DD69)
+                        ? const Color(0xff73DD69)
                         : status == 'missed'
-                            ? Color(0xffFF7676)
-                            : Color(0xff5BE3C3),
+                            ? const Color(0xffFF7676)
+                            : const Color(0xff5BE3C3),
                     width: 2),
               ),
               child: Column(
@@ -368,8 +368,8 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
                       fontSize: width * 0.055,
                       fontWeight: FontWeight.bold,
                       color: status == 'taken'
-                          ? Color(0xff205100)
-                          : Color(0xff00929A),
+                          ? const Color(0xff205100)
+                          : const Color(0xff00929A),
                     ),
                   ),
                   if (takenTime.isNotEmpty)
@@ -405,7 +405,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
     return Container(
       height: height * 0.7,
       decoration: BoxDecoration(
-        color: Color(0xffF6FFF1),
+        color: const Color(0xffF6FFF1),
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(width * 0.08),
           topRight: Radius.circular(width * 0.08),
@@ -443,7 +443,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
                     ),
                   )
                 : ListView.builder(
-                    physics: BouncingScrollPhysics(),
+                    physics: const BouncingScrollPhysics(),
                     padding: EdgeInsets.symmetric(horizontal: width * 0.04),
                     itemCount: medications.length + 1,
                     itemBuilder: (context, index) {
@@ -477,25 +477,25 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
           colors = greenColors;
           statusText = 'TAKEN';
           buttonText = 'TAKEN';
-          buttontextcolor = Color(0xff205100);
-          borderColor = Color(0xff73DD69);
-          buttonfillcolor = Color(0xffF2FFEC);
+          buttontextcolor = const Color(0xff205100);
+          borderColor = const Color(0xff73DD69);
+          buttonfillcolor = const Color(0xffF2FFEC);
           break;
         case 'pending':
           colors = blueColors;
           statusText = 'TAP TO';
           buttonText = 'TAKE NOW';
-          buttontextcolor = Color(0xff00929A);
-          borderColor = Color(0xff5BE3C3);
-          buttonfillcolor = Color(0xffEAFDFF);
+          buttontextcolor = const Color(0xff00929A);
+          borderColor = const Color(0xff5BE3C3);
+          buttonfillcolor = const Color(0xffEAFDFF);
           break;
         case 'missed':
           colors = redColors;
           statusText = 'MISSED';
           buttonText = 'MISSED';
-          buttontextcolor = Color(0xffFF0004);
-          borderColor = Color(0xffFF7676);
-          buttonfillcolor = Color(0xffFFF6F6);
+          buttontextcolor = const Color(0xffFF0004);
+          borderColor = const Color(0xffFF7676);
+          buttonfillcolor = const Color(0xffFFF6F6);
           break;
         default:
           colors = [Colors.grey.shade200, Colors.grey.shade300];
@@ -517,7 +517,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.1),
               blurRadius: 10,
-              offset: Offset(0, 5),
+              offset: const Offset(0, 5),
             ),
           ],
         ),
@@ -575,7 +575,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
                     style: style_(
                       fontSize: width * 0.037,
                       fontWeight: FontWeight.w900,
-                      color: Color(0xff08009C),
+                      color: const Color(0xff08009C),
                     ),
                   ),
                   SizedBox(height: height * 0.005),
@@ -584,7 +584,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
                     style: style_(
                       fontSize: width * 0.037,
                       fontWeight: FontWeight.w900,
-                      color: Color(0xff004B79),
+                      color: const Color(0xff004B79),
                     ),
                   ),
                 ],

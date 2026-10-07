@@ -30,7 +30,7 @@ class _LoginPageState extends State<LoginPage> {
     bool isLoggedIn = await UserSession.isUserLoggedIn();
     if (isLoggedIn) {
       // User is already logged in, navigate to home/getstarted screen
-      Get.off(() => GetStartedScreen());
+      Get.off(() => const GetStartedScreen());
     }
   }
 
@@ -62,7 +62,7 @@ class _LoginPageState extends State<LoginPage> {
 
   void verifyOTP() async {
     if (_verificationId != null && otpController.text.trim().length == 6) {
-      Get.dialog(LoadingScreen());
+      Get.dialog(const LoadingScreen());
       final user = await _phoneAuthService.signInWithOTP(
         verificationId: _verificationId!,
         smsCode: otpController.text.trim(),
@@ -79,14 +79,14 @@ class _LoginPageState extends State<LoginPage> {
 
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Login successful!")),
+          const SnackBar(content: Text("Login successful!")),
         );
         navigateWithLoading();
       } else {
         Get.back(); // Close loading dialog
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("OTP verification failed")),
+          const SnackBar(content: Text("OTP verification failed")),
         );
       }
     }
@@ -109,11 +109,11 @@ class _LoginPageState extends State<LoginPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Signed in user as ${user.displayName}')),
       );
-      Get.off(GetStartedScreen());
+      Get.off(const GetStartedScreen());
     } else {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Google sign-in cancelled or failed')),
+        const SnackBar(content: Text('Google sign-in cancelled or failed')),
       );
     }
   }
@@ -128,7 +128,7 @@ class _LoginPageState extends State<LoginPage> {
         body: Container(
           width: double.infinity,
           height: double.infinity,
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
@@ -140,7 +140,7 @@ class _LoginPageState extends State<LoginPage> {
           ),
           padding: const EdgeInsets.symmetric(horizontal: 30),
           child: SingleChildScrollView(
-            physics: BouncingScrollPhysics(),
+            physics: const BouncingScrollPhysics(),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -160,7 +160,7 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                 ),
                 SizedBox(height: size / 16),
-                Text(
+                const Text(
                   'Simplifying medication tracking and health support\n— smartly and safely.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -220,7 +220,7 @@ class _LoginPageState extends State<LoginPage> {
                                       phoneController.clear();
                                     });
                                   },
-                                  icon: Icon(Icons.clear, color: Colors.grey),
+                                  icon: const Icon(Icons.clear, color: Colors.grey),
                                 )
                               : null,
                         ),
@@ -247,9 +247,9 @@ class _LoginPageState extends State<LoginPage> {
                             }
                           },
                           style: ElevatedButton.styleFrom(
-                            padding: EdgeInsets.symmetric(vertical: 0),
+                            padding: const EdgeInsets.symmetric(vertical: 0),
                             minimumSize: Size(double.infinity, size / 9),
-                            backgroundColor: Color(0xff00A901),
+                            backgroundColor: const Color(0xff00A901),
                           ),
                           child: Text(
                             "Send Verification Code",
@@ -299,7 +299,7 @@ class _LoginPageState extends State<LoginPage> {
                             fillColor: Colors.white,
                             hintText: "Enter OTP",
                             border: OutlineInputBorder(
-                              borderSide: BorderSide(color: Colors.green),
+                              borderSide: const BorderSide(color: Colors.green),
                               borderRadius: BorderRadius.circular(size / 20),
                             ),
                             suffixIcon: otpController.text.isNotEmpty
@@ -309,7 +309,7 @@ class _LoginPageState extends State<LoginPage> {
                                         otpController.clear();
                                       });
                                     },
-                                    icon: Icon(Icons.clear, color: Colors.grey),
+                                    icon: const Icon(Icons.clear, color: Colors.grey),
                                   )
                                 : null,
                           ),
@@ -333,10 +333,10 @@ class _LoginPageState extends State<LoginPage> {
                             }
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Color(0xff00A901),
+                            backgroundColor: const Color(0xff00A901),
                             minimumSize: Size(double.infinity, size / 9),
                           ),
-                          child: Text(
+                          child: const Text(
                             "Verify OTP",
                             style: TextStyle(color: Colors.white),
                           ),
@@ -400,7 +400,7 @@ class _LoginPageState extends State<LoginPage> {
 void navigateWithLoading() async {
   // Show the loading screen as a full dialog
   Get.dialog(
-    LoadingScreen(),
+    const LoadingScreen(),
     barrierDismissible: false,
   );
 
@@ -410,7 +410,7 @@ void navigateWithLoading() async {
   // Close the loading dialog
   Get.back();
 
-  Get.off(() => GetStartedScreen(),
+  Get.off(() => const GetStartedScreen(),
       transition: Transition.rightToLeft,
-      duration: Duration(milliseconds: 350));
+      duration: const Duration(milliseconds: 350));
 }
