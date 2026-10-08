@@ -13,7 +13,7 @@ class InformationForm extends StatefulWidget {
   const InformationForm({super.key});
 
   @override
-  _InformationFormState createState() => _InformationFormState();
+  State<InformationForm> createState() => _InformationFormState();
 }
 
 final data = Get.find<Datacontroller>();

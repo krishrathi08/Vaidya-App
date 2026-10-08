@@ -8,7 +8,7 @@ class TodaysMedicationsSection extends StatefulWidget {
   const TodaysMedicationsSection({super.key});
 
   @override
-  _TodaysMedicationsSectionState createState() =>
+  State<TodaysMedicationsSection> createState() =>
       _TodaysMedicationsSectionState();
 }
 
