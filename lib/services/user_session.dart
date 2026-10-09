@@ -37,7 +37,8 @@ class UserSession {
       dataController.patientId.value = patientId;
       dataController.setPatientEmail(email);
 
-      debugPrint('Enhanced user session saved successfully: $patientId, $email');
+      debugPrint(
+          'Enhanced user session saved successfully: $patientId, $email');
     } catch (e) {
       debugPrint('Error saving enhanced user session: $e');
     }

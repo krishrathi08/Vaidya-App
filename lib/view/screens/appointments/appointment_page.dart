@@ -246,7 +246,8 @@ class AppointmentCard extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               Container(
-                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
                 decoration: BoxDecoration(
                   color: const Color(0xFFF6FFF6),
                   borderRadius: BorderRadius.circular(20),
@@ -288,7 +289,8 @@ class AppointmentCard extends StatelessWidget {
                   width: 50,
                   height: 50,
                   fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => const Icon(Icons.error, color: Colors.red),
+                  errorBuilder: (_, __, ___) =>
+                      const Icon(Icons.error, color: Colors.red),
                 ),
               ),
               const SizedBox(width: 12),
@@ -333,7 +335,6 @@ class AppointmentCard extends StatelessWidget {
                           fontSize: 11,
                           fontWeight: FontWeight.w500,
                           color: Color(0xFF3F3F3F),
-
                         ),
                       ),
                       const SizedBox(height: 4),

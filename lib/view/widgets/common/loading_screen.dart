@@ -18,6 +18,7 @@ class _LoadingScreenState extends State<LoadingScreen> {
     super.initState();
     data = Get.find<Datacontroller>();
   }
+
   @override
   Widget build(BuildContext context) {
     double size = data.size;

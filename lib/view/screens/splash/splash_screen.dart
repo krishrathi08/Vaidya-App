@@ -28,11 +28,13 @@ class _SplashScreenState extends State<SplashScreen> {
     if (isLoggedIn) {
       // User is already logged in, go to home page
       Get.offAll(() => const HomePage(),
-          transition: Transition.zoom, duration: const Duration(milliseconds: 300));
+          transition: Transition.zoom,
+          duration: const Duration(milliseconds: 300));
     } else {
       // User needs to login, go to start screen (your existing flow)
       Get.offAll(() => const StartScreen1(),
-          transition: Transition.zoom, duration: const Duration(milliseconds: 300));
+          transition: Transition.zoom,
+          duration: const Duration(milliseconds: 300));
     }
   }
 

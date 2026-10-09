@@ -212,17 +212,18 @@ class _LoginPageState extends State<LoginPage> {
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(size / 20),
                           ),
-                          suffixIcon: phoneController.text.isNotEmpty &&
-                                  !codeSent
-                              ? IconButton(
-                                  onPressed: () {
-                                    setState(() {
-                                      phoneController.clear();
-                                    });
-                                  },
-                                  icon: const Icon(Icons.clear, color: Colors.grey),
-                                )
-                              : null,
+                          suffixIcon:
+                              phoneController.text.isNotEmpty && !codeSent
+                                  ? IconButton(
+                                      onPressed: () {
+                                        setState(() {
+                                          phoneController.clear();
+                                        });
+                                      },
+                                      icon: const Icon(Icons.clear,
+                                          color: Colors.grey),
+                                    )
+                                  : null,
                         ),
                         keyboardType: TextInputType.phone,
                         onChanged: (value) {
@@ -309,7 +310,8 @@ class _LoginPageState extends State<LoginPage> {
                                         otpController.clear();
                                       });
                                     },
-                                    icon: const Icon(Icons.clear, color: Colors.grey),
+                                    icon: const Icon(Icons.clear,
+                                        color: Colors.grey),
                                   )
                                 : null,
                           ),

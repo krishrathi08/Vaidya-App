@@ -772,7 +772,8 @@ class _InformationFormState extends State<InformationForm> {
           ),
           SizedBox(height: size / 25),
           DropdownButtonFormField<String>(
-            initialValue: _selectedBloodGroup.isEmpty ? null : _selectedBloodGroup,
+            initialValue:
+                _selectedBloodGroup.isEmpty ? null : _selectedBloodGroup,
             decoration: InputDecoration(
               labelText: 'Blood Group *',
               focusedBorder: OutlineInputBorder(

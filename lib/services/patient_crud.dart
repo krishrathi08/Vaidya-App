@@ -59,15 +59,11 @@ class PatientDatabase {
       }
 
       // Try to get from Firestore first
-      DocumentSnapshot doc = await _db
-          .collection('patients')
-          .doc(pid)
-          .get();
+      DocumentSnapshot doc = await _db.collection('patients').doc(pid).get();
 
       if (doc.exists) {
         // Timestamps are turned into strings so the data can be cached as JSON.
-        final firestoreData =
-            _jsonSafe(doc.data() as Map<String, dynamic>);
+        final firestoreData = _jsonSafe(doc.data() as Map<String, dynamic>);
 
         // Save to local storage for offline access
         await UserSession.saveProfileData(firestoreData);

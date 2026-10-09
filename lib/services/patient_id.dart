@@ -6,8 +6,7 @@ String getPatientID(String name, String dob, String bloodGroup) {
       "${name.trim().toLowerCase()}|${dob.trim()}|${bloodGroup.trim().toUpperCase()}";
   var bytesOfString = utf8.encode(input);
   var digest = sha1.convert(bytesOfString);
-  String pateintCode =
-      "SJVK${digest.toString().substring(0, 6).toUpperCase()}";
+  String pateintCode = "SJVK${digest.toString().substring(0, 6).toUpperCase()}";
 
   return pateintCode;
 }
