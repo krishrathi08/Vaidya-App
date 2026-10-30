@@ -123,4 +123,4 @@ async function createAuthUser(email, password) {
 const codes = [];
 for (const p of patients) codes.push(await putPatient(p));
 await createAuthUser('asha.demo@vaidya.test', 'demo-password');
-console.log(`\nDemo patient code (use with --dart-define=DEMO_PATIENT_ID=${codes[0]}): ${codes[0]}`);
+console.log(`\nDemo patient code: ${codes[0]} (lib/main_demo.dart signs in as this patient)`);
