@@ -51,6 +51,10 @@ const patients = [
       bloodGroup: 'O+',
       phone: '9876543210',
       dateOfBirth: '12/4/1958',
+      age: 68,
+      gender: 'Female',
+      email: 'asha.demo@vaidya.test',
+      address: '14 Lotus Lane, Pune, Maharashtra',
       profileImagePath: 'profile_image.png',
     },
     diseases: [
@@ -81,6 +85,10 @@ const patients = [
       bloodGroup: 'B+',
       phone: '9123456780',
       dateOfBirth: '3/9/1951',
+      age: 75,
+      gender: 'Male',
+      email: 'ravi.demo@vaidya.test',
+      address: '7 Park Road, Lucknow, Uttar Pradesh',
       profileImagePath: 'profile_image.png',
     },
     diseases: [
