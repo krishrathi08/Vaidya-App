@@ -1,115 +1,84 @@
-# 💚 Vaidya – Smart Health Manager  
-**Crafted with Flutter · Powered by Firebase · Built to Save Lives**
+# Vaidya
 
-**Vaidya** is your intelligent companion for managing medicines, emergencies, and healthcare data — all in one place. Built for patients, families, and doctors, it simplifies routines, improves medication adherence, and ensures vital information is always accessible, especially in critical situations.
+A Flutter app that helps patients and caregivers keep track of medicines, refills, emergency contacts and health questions in one place.
 
-**[Download APK](https://drive.google.com/file/d/1rVQwrURCPrlP7Y_DvHe4vQCnwIANuXC0/view?usp=sharing)** 
+<p align="center"><img src="docs/images/06-home.png" alt="Home screen" width="240"></p>
 
----
+## Features
 
-## 📱 App Preview
+- **Today's medicines** with morning / afternoon / evening slots and a pending / missed state
+- **Refill requests** sent to a WhatsApp number you configure at build time
+- **Emergency SOS** with 108 / 100 shortcuts, saved contacts and a confirm dialog before every call
+- **Patient profile** with diseases, medicines and a shareable patient code
+- **AI assistant** (Gemini) written for elderly users, disabled unless you pass a key
+- Google and phone-number sign-in through Firebase Auth, with an offline copy of the profile on the device
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/a02abcd5-afed-45d7-957b-9b08cbd98217" alt="Vaidya App Screens Preview" width="100%" />
-</p>
+## Screenshots
 
----
+Taken from a local run against the Firebase emulators (demo data, not real patients).
 
+| Home | Quick access | Refills | Emergency |
+|---|---|---|---|
+| <img src="docs/images/06-home.png" width="170"> | <img src="docs/images/06b-home-scrolled.png" width="170"> | <img src="docs/images/09-refills.png" width="170"> | <img src="docs/images/11-emergency.png" width="170"> |
 
-## ✨ Key Features
+| Sidebar | Patient details | Profile | AI assistant |
+|---|---|---|---|
+| <img src="docs/images/07-sidebar.png" width="170"> | <img src="docs/images/12-patient-details.png" width="170"> | <img src="docs/images/13-my-profile.png" width="170"> | <img src="docs/images/10-ai-chat.png" width="170"> |
 
-### 🤖 AI Health Assistant (Powered by Gemini/OpenAI)
-- 24x7 smart chatbot for instant answers to health-related queries  
-- Helps users understand symptoms, medications, dosages, and more  
-- Designed for accessibility and conversational ease  
-- Built-in support for appointment queries and health awareness  
+| Onboarding 1 | Onboarding 2 |
+|---|---|
+| <img src="docs/images/02-onboarding-medicine.png" width="170"> | <img src="docs/images/03-onboarding-ai.png" width="170"> |
 
----
+## Quick start
 
-### 💊 Smart Medicine Reminders
-- Schedule medications by time: Morning / Afternoon / Night  
-- Get timely **local notifications** — even when app is closed  
-- Track doses as ✅ Taken, ❌ Missed, ⏳ Pending  
-- Voice reminders and color-coded indicators for elderly users  
+```bash
+flutter pub get
+flutter test
+flutter run --dart-define-from-file=config/dart_defines.local.json
+```
 
----
+Copy `config/dart_defines.example.json` to `config/dart_defines.local.json` first. Without a Gemini key the assistant says it is not set up; without a WhatsApp number the refill button explains that refills are not configured.
 
-### 🔄 Refill Management
-- Never run out of medicines — get reminders before stock ends  
-- Pharmacy integration (planned) for **1-click medicine reorders**  
-- Simple interface to manage refill cycles with medicine status  
+To try the app without any real Firebase project, see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) (emulators plus seed data).
 
----
+## Configuration
 
-### 📅 Appointment Tracking
-- View upcoming medical appointments directly from dashboard  
-- AI Assistant can guide users on next visits or rescheduling  
-- Future integration with doctor’s module for auto-sync  
+| `--dart-define` | Purpose | Default |
+|---|---|---|
+| `GEMINI_API_KEY` | Key for the chat assistant. Restrict and rate-limit it, anything inside an app binary can be extracted. | empty (assistant off) |
+| `REFILL_WHATSAPP` | WhatsApp number for refill requests, digits with country code | empty (refills off) |
+| `EMULATOR_HOST` | Host of the Firebase emulators (`lib/main_demo.dart` only) | `localhost` |
+| `DEMO_LOGGED_OUT` | Start the demo on onboarding instead of the seeded patient (`lib/main_demo.dart` only) | `false` |
 
----
+Firebase itself is configured by `lib/firebase_options.dart` and `android/app/google-services.json` (project `team-sanjeevni`).
 
-### 🚨 Emergency SOS System
-- One-tap to call 🚑 Ambulance (108), 🚓 Police (100), or your trusted contact  
-- Emergency contacts saved during setup  
-- Confirmation popup prevents accidental calls  
-- Designed with high-contrast colors and large touch zones for quick use  
+## Architecture
 
----
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/DATA_MODEL.md](docs/DATA_MODEL.md).
 
-### 🧾 Digital Patient Profile (with 6-digit code)
-- Generate a unique patient ID to share with doctors instantly  
-- Profile includes diseases, allergies, medications, and emergency contacts  
-- Works in both **Patient** and **Doctor** apps for seamless health communication  
+```
+lib/
+  config/       build-time settings (AppConfig)
+  models/       ChatMessage
+  services/     Gemini client, auth, Firestore + local profile storage, session, patient code
+  viewmodels/   GetX controller
+  view/         screens and widgets
+  main.dart     real entry point
+  main_demo.dart  entry point for the emulators
+test/           unit and widget tests
+tool/seed/      demo data for the emulators
+```
 
----
+## Development
 
-### 🧱 Modular MVVM Architecture
-- Clean structure separates UI, logic, and backend  
-- Easier for team collaboration, feature scaling, and testing  
+```bash
+dart format lib test
+flutter analyze
+flutter test
+```
 
----
+CI runs the same checks and builds a debug APK. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
-## 🛠 Tech Stack
+## License
 
-| 🧩 Technology          | 📌 Purpose                                   |
-|------------------------|-----------------------------------------------|
-| **Flutter + Dart**     | Cross-platform UI and app logic              |
-| **Firebase Auth**      | Phone & Google-based authentication          |
-| **Firebase Firestore** | Cloud-based patient data storage             |
-| **Local Notifications**| Scheduled med reminders                      |
-| **SharedPreferences**  | Persistent login state                       |
-| **GetX**               | Efficient state management and routing       |
-| **OpenAI / Gemini API**| AI-powered health assistant                  |
-| **Crypto**             | Secure 6-digit patient ID generation         |
-| **Lottie**             | Smooth UI animations                         |
-| **Image Picker**       | Upload profile photos                        |
-| **URL Launcher**       | Trigger WhatsApp, Calls, and more            |
-
----
-
-## 🌍 Real-World Impact & Use Cases
-
-### 👵 For Senior Citizens with Chronic Illnesses
-Elderly users with diabetes, hypertension, or arthritis can:
-- Get **reminders** for multiple medicines per day  
-- **Call emergency services** or doctors with one tap in emergencies  
-
-### 👨‍⚕️ For Doctors & Clinics *(via Dr. Vaidya App)*
-- View patient health records anytime via secure code  
-- Avoid paper prescriptions and track allergies or history  
-- Reduces delays in emergency treatment
-
-### 🧠 For General Users
-- Chat with the **AI Assistant** about symptoms or medicine usage  
-- Understand whether to take a medicine before/after meals  
-- Track whether you’ve taken today’s dose with clear, visual UI  
-
-> 📌 Whether you're a patient, a caregiver, or a healthcare provider — **Vaidya** adapts to your role and makes health management easier, safer, and smarter.
-
-
-## 👨‍💻 Meet Team Vaidya
-
-A team of passionate developers from **IIIT Bhopal**, committed to transforming how healthcare is accessed, managed, and shared.
----
-
-Thank you for exploring **vaidya** – where smart tech meets smart care 💊
+[MIT](LICENSE)
