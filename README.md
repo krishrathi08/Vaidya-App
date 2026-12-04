@@ -81,4 +81,4 @@ CI runs the same checks and builds a debug APK. See [CONTRIBUTING.md](CONTRIBUTI
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). See also the [changelog](CHANGELOG.md).
