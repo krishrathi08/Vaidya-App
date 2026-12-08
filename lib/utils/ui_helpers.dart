@@ -4,8 +4,7 @@ TextStyle style_(
     {String fontFamily = 'Montserrat',
     FontWeight fontWeight = FontWeight.w900,
     double fontSize = 16.0,
-    Color color = Colors.black,
-    String}) {
+    Color color = Colors.black}) {
   return TextStyle(
       fontFamily: fontFamily,
       fontWeight: fontWeight,

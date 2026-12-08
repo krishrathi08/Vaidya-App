@@ -63,7 +63,8 @@ class DefaultFirebaseOptions {
     messagingSenderId: '698149460410',
     projectId: 'sanjeevika-13654',
     storageBucket: 'sanjeevika-13654.firebasestorage.app',
-    iosClientId: '698149460410-88rum9cejqgaqefnqm5s79vj0bhp56of.apps.googleusercontent.com',
+    iosClientId:
+        '698149460410-88rum9cejqgaqefnqm5s79vj0bhp56of.apps.googleusercontent.com',
     iosBundleId: 'com.yourcompany.sanjeevika',
   );
 }

@@ -7,13 +7,13 @@ import 'package:sanjeevika/services/user_session.dart';
 import '../../../viewmodels/data_controller.dart';
 import 'package:get/get.dart';
 import '../home/home_page.dart';
-import '../../../services/data_fucntions.dart';
+import '../../../services/patient_id.dart';
 
 class InformationForm extends StatefulWidget {
   const InformationForm({super.key});
 
   @override
-  _InformationFormState createState() => _InformationFormState();
+  State<InformationForm> createState() => _InformationFormState();
 }
 
 final data = Get.find<Datacontroller>();
@@ -71,14 +71,14 @@ class _InformationFormState extends State<InformationForm> {
 
       // If no data found, try to force sync
       if (profileData == null) {
-        print('No profile data found, attempting force sync...');
+        debugPrint('No profile data found, attempting force sync...');
         profileData = await UserSession.forceSync();
       }
 
       if (profileData != null) {
         await _populateFormWithData(profileData);
       } else {
-        print('No existing data found, starting with empty form');
+        debugPrint('No existing data found, starting with empty form');
         // Initialize with empty data but ensure data controller has basic info
         _initializeEmptyForm();
       }
@@ -87,7 +87,7 @@ class _InformationFormState extends State<InformationForm> {
         _isLoadingData = false;
       });
     } catch (e) {
-      print('Error loading existing data: $e');
+      debugPrint('Error loading existing data: $e');
       setState(() {
         _isLoadingData = false;
       });
@@ -106,19 +106,19 @@ class _InformationFormState extends State<InformationForm> {
         _selectedBloodGroup = personalInfo['bloodGroup'] ?? '';
 
         // Update data controller
-        data.set_patient_name(personalInfo['name'] ?? '');
-        data.set_patient_phonenumber(personalInfo['phone'] ?? '');
-        data.set_patient_dob(personalInfo['dateOfBirth'] ?? '');
-        data.set_patient_blood_group(personalInfo['bloodGroup'] ?? '');
+        data.setPatientName(personalInfo['name'] ?? '');
+        data.setPatientPhoneNumber(personalInfo['phone'] ?? '');
+        data.setPatientDob(personalInfo['dateOfBirth'] ?? '');
+        data.setPatientBloodGroup(personalInfo['bloodGroup'] ?? '');
 
         // Generate and set patient ID if not already set
-        if (data.patient_ID.value.isEmpty &&
+        if (data.patientId.value.isEmpty &&
             personalInfo['name'] != null &&
             personalInfo['dateOfBirth'] != null &&
             personalInfo['bloodGroup'] != null) {
           String patientId = getPatientID(personalInfo['name'],
               personalInfo['dateOfBirth'], personalInfo['bloodGroup']);
-          data.set_patient_ID(patientId);
+          data.setPatientId(patientId);
         }
       }
 
@@ -167,9 +167,9 @@ class _InformationFormState extends State<InformationForm> {
         }
       }
 
-      print('Form populated successfully with existing data');
+      debugPrint('Form populated successfully with existing data');
     } catch (e) {
-      print('Error populating form with data: $e');
+      debugPrint('Error populating form with data: $e');
       _initializeEmptyForm();
     }
   }
@@ -189,7 +189,7 @@ class _InformationFormState extends State<InformationForm> {
       SnackBar(
         content: Text(message),
         backgroundColor: Colors.orange,
-        duration: Duration(seconds: 3),
+        duration: const Duration(seconds: 3),
       ),
     );
   }
@@ -228,11 +228,11 @@ class _InformationFormState extends State<InformationForm> {
         String patientId = getPatientID(name, dob, bloodGroup);
 
         // Update data controller
-        data.set_patient_ID(patientId);
-        data.set_patient_name(name);
-        data.set_patient_dob(dob);
-        data.set_patient_blood_group(bloodGroup);
-        data.set_patient_phonenumber(_phoneController.text);
+        data.setPatientId(patientId);
+        data.setPatientName(name);
+        data.setPatientDob(dob);
+        data.setPatientBloodGroup(bloodGroup);
+        data.setPatientPhoneNumber(_phoneController.text);
 
         // Collect all form data
         Map<String, dynamic> formData = {
@@ -256,12 +256,13 @@ class _InformationFormState extends State<InformationForm> {
           // Update session with complete profile data
           await UserSession.saveUserSession(
             patientId: patientId,
-            email: data.patient_email.value,
+            email: data.patientEmail.value,
             profileData: formData,
           );
 
+          if (!mounted) return;
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
+            const SnackBar(
               content: Text('Information saved successfully!'),
               backgroundColor: Colors.green,
             ),
@@ -272,9 +273,10 @@ class _InformationFormState extends State<InformationForm> {
           throw Exception('Failed to save profile data');
         }
       } catch (e) {
-        print('Error submitting form: $e');
+        debugPrint('Error submitting form: $e');
+        if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          const SnackBar(
             content: Text('Error saving information. Please try again.'),
             backgroundColor: Colors.red,
           ),
@@ -427,6 +429,7 @@ class _InformationFormState extends State<InformationForm> {
         });
       }
     } catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Error picking image: $e'),
@@ -568,7 +571,7 @@ class _InformationFormState extends State<InformationForm> {
               color: Colors.white,
             ),
           ),
-          backgroundColor: Color(0xff20C65D),
+          backgroundColor: const Color(0xff20C65D),
           elevation: 0,
           iconTheme: IconThemeData(color: Colors.green.shade900),
         ),
@@ -576,10 +579,10 @@ class _InformationFormState extends State<InformationForm> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              CircularProgressIndicator(
+              const CircularProgressIndicator(
                 valueColor: AlwaysStoppedAnimation<Color>(Color(0xff20C65D)),
               ),
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
               Text(
                 'Loading your information...',
                 style: TextStyle(
@@ -618,13 +621,13 @@ class _InformationFormState extends State<InformationForm> {
             color: Colors.white,
           ),
         ),
-        backgroundColor: Color(0xff20C65D),
+        backgroundColor: const Color(0xff20C65D),
         elevation: 0,
         iconTheme: IconThemeData(color: Colors.green.shade900),
       ),
       body: SafeArea(
         child: Container(
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
               gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.center,
@@ -635,7 +638,7 @@ class _InformationFormState extends State<InformationForm> {
           child: Form(
             key: _formKey,
             child: SingleChildScrollView(
-              physics: BouncingScrollPhysics(),
+              physics: const BouncingScrollPhysics(),
               padding: EdgeInsets.all(size / 20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -669,7 +672,7 @@ class _InformationFormState extends State<InformationForm> {
                     child: ElevatedButton(
                       onPressed: _submitForm,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Color(0xff20C65D),
+                        backgroundColor: const Color(0xff20C65D),
                         foregroundColor: Colors.white,
                         padding: EdgeInsets.symmetric(
                             horizontal: size / 10, vertical: size / 30),
@@ -729,7 +732,7 @@ class _InformationFormState extends State<InformationForm> {
         borderRadius: BorderRadius.circular(size / 20),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.3),
+            color: Colors.grey.withValues(alpha: 0.3),
             spreadRadius: 1,
             blurRadius: 5,
           ),
@@ -742,7 +745,7 @@ class _InformationFormState extends State<InformationForm> {
             decoration: InputDecoration(
               focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(size / 30),
-                  borderSide: BorderSide(
+                  borderSide: const BorderSide(
                     width: 2,
                     color: Colors.green,
                   )),
@@ -763,18 +766,19 @@ class _InformationFormState extends State<InformationForm> {
             },
             onSaved: (value) {
               setState(() {
-                data.set_patient_name(value.toString().toUpperCase());
+                data.setPatientName(value.toString().toUpperCase());
               });
             },
           ),
           SizedBox(height: size / 25),
           DropdownButtonFormField<String>(
-            value: _selectedBloodGroup.isEmpty ? null : _selectedBloodGroup,
+            initialValue:
+                _selectedBloodGroup.isEmpty ? null : _selectedBloodGroup,
             decoration: InputDecoration(
               labelText: 'Blood Group *',
               focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(size / 30),
-                  borderSide: BorderSide(
+                  borderSide: const BorderSide(
                     width: 2,
                     color: Colors.green,
                   )),
@@ -795,7 +799,7 @@ class _InformationFormState extends State<InformationForm> {
             onChanged: (String? newValue) {
               setState(() {
                 _selectedBloodGroup = newValue!;
-                data.set_patient_blood_group(newValue.toString().toUpperCase());
+                data.setPatientBloodGroup(newValue.toString().toUpperCase());
               });
             },
             validator: (value) {
@@ -805,7 +809,7 @@ class _InformationFormState extends State<InformationForm> {
               return null;
             },
             onSaved: (value) {
-              data.set_patient_blood_group(value.toString().toUpperCase());
+              data.setPatientBloodGroup(value.toString().toUpperCase());
             },
           ),
           SizedBox(height: size / 25),
@@ -816,7 +820,7 @@ class _InformationFormState extends State<InformationForm> {
               prefixIcon: Icon(Icons.phone, size: size / 15),
               focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(size / 30),
-                  borderSide: BorderSide(
+                  borderSide: const BorderSide(
                     width: 2,
                     color: Colors.green,
                   )),
@@ -834,11 +838,11 @@ class _InformationFormState extends State<InformationForm> {
             onSaved: (value) {
               if (value == null) {
                 setState(() {
-                  data.set_patient_phonenumber('');
+                  data.setPatientPhoneNumber('');
                 });
               } else {
                 setState(() {
-                  data.set_patient_phonenumber(value.toString());
+                  data.setPatientPhoneNumber(value.toString());
                 });
               }
             },
@@ -855,7 +859,7 @@ class _InformationFormState extends State<InformationForm> {
               ),
               focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(size / 30),
-                  borderSide: BorderSide(
+                  borderSide: const BorderSide(
                     width: 2,
                     color: Colors.green,
                   )),
@@ -876,7 +880,7 @@ class _InformationFormState extends State<InformationForm> {
             },
             onSaved: (value) {
               setState(() {
-                data.set_patient_dob(value.toString().toUpperCase());
+                data.setPatientDob(value.toString().toUpperCase());
               });
             },
           ),
@@ -906,7 +910,7 @@ class _InformationFormState extends State<InformationForm> {
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: size / 25),
           ),
           style: ElevatedButton.styleFrom(
-            backgroundColor: Color(0xff20C65D),
+            backgroundColor: const Color(0xff20C65D),
             foregroundColor: Colors.white,
             elevation: 3,
           ),
@@ -924,10 +928,10 @@ class _InformationFormState extends State<InformationForm> {
         borderRadius: BorderRadius.circular(15),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 5,
-            offset: Offset(0, 2),
+            offset: const Offset(0, 2),
           ),
         ],
       ),
@@ -947,7 +951,7 @@ class _InformationFormState extends State<InformationForm> {
               ),
               if (_diseases.length > 1)
                 IconButton(
-                  icon: Icon(Icons.delete_outline, color: Colors.red),
+                  icon: const Icon(Icons.delete_outline, color: Colors.red),
                   onPressed: () => _removeDisease(index),
                 ),
             ],
@@ -962,7 +966,7 @@ class _InformationFormState extends State<InformationForm> {
               ),
               focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(size / 30),
-                  borderSide: BorderSide(
+                  borderSide: const BorderSide(
                     width: 2,
                     color: Colors.green,
                   )),
@@ -1010,7 +1014,7 @@ class _InformationFormState extends State<InformationForm> {
                   TextStyle(fontWeight: FontWeight.bold, fontSize: size / 25),
             ),
             style: ElevatedButton.styleFrom(
-              backgroundColor: Color(0xff257CFF),
+              backgroundColor: const Color(0xff257CFF),
               foregroundColor: Colors.white,
               elevation: 3,
             ),
@@ -1063,7 +1067,7 @@ class _InformationFormState extends State<InformationForm> {
                     labelStyle: TextStyle(fontSize: size / 25),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(size / 35),
-                      borderSide: BorderSide(
+                      borderSide: const BorderSide(
                         width: 2,
                         color: Colors.green,
                       ),
@@ -1073,7 +1077,7 @@ class _InformationFormState extends State<InformationForm> {
                       borderSide: BorderSide(color: Colors.grey.shade300),
                     ),
                     contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
@@ -1093,7 +1097,7 @@ class _InformationFormState extends State<InformationForm> {
                     labelStyle: TextStyle(fontSize: size / 25),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(size / 35),
-                      borderSide: BorderSide(
+                      borderSide: const BorderSide(
                         width: 2,
                         color: Colors.green,
                       ),
@@ -1103,7 +1107,7 @@ class _InformationFormState extends State<InformationForm> {
                       borderSide: BorderSide(color: Colors.grey.shade300),
                     ),
                     contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
@@ -1249,7 +1253,7 @@ class _InformationFormState extends State<InformationForm> {
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: size / 25),
           ),
           style: ElevatedButton.styleFrom(
-            backgroundColor: Color(0xffFF4444),
+            backgroundColor: const Color(0xffFF4444),
             foregroundColor: Colors.white,
             elevation: 3,
           ),
@@ -1267,7 +1271,7 @@ class _InformationFormState extends State<InformationForm> {
         borderRadius: BorderRadius.circular(size / 25),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.3),
+            color: Colors.grey.withValues(alpha: 0.3),
             spreadRadius: 1,
             blurRadius: 5,
           ),
@@ -1303,7 +1307,7 @@ class _InformationFormState extends State<InformationForm> {
             decoration: InputDecoration(
               focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(size / 30),
-                  borderSide: BorderSide(
+                  borderSide: const BorderSide(
                     width: 2,
                     color: Colors.green,
                   )),
@@ -1314,7 +1318,7 @@ class _InformationFormState extends State<InformationForm> {
                 borderRadius: BorderRadius.circular(size / 30),
                 borderSide: BorderSide(color: Colors.grey.shade300),
               ),
-              prefixIcon: Icon(Icons.person_outline),
+              prefixIcon: const Icon(Icons.person_outline),
             ),
             validator: (value) {
               if (value == null || value.isEmpty) {
@@ -1330,7 +1334,7 @@ class _InformationFormState extends State<InformationForm> {
             decoration: InputDecoration(
               focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(size / 30),
-                  borderSide: BorderSide(
+                  borderSide: const BorderSide(
                     width: 2,
                     color: Colors.green,
                   )),
@@ -1341,7 +1345,7 @@ class _InformationFormState extends State<InformationForm> {
                 borderRadius: BorderRadius.circular(size / 30),
                 borderSide: BorderSide(color: Colors.grey.shade300),
               ),
-              prefixIcon: Icon(Icons.phone_outlined),
+              prefixIcon: const Icon(Icons.phone_outlined),
             ),
             validator: (value) {
               if (value == null || value.isEmpty) {
@@ -1435,7 +1439,7 @@ class EmergencyContact {
 void navigateWithLoading() async {
   // Show the loading screen as a full dialog
   Get.dialog(
-    loading_screen(),
+    const LoadingScreen(),
     barrierDismissible: false,
   );
 
@@ -1445,6 +1449,6 @@ void navigateWithLoading() async {
   // Close the loading dialog
   Get.back();
 
-  Get.offAll(() => HomePage(),
-      transition: Transition.fade, duration: Duration(milliseconds: 350));
+  Get.offAll(() => const HomePage(),
+      transition: Transition.fade, duration: const Duration(milliseconds: 350));
 }

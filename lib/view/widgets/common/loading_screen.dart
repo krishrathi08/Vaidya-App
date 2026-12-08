@@ -3,14 +3,14 @@ import 'package:get/get.dart';
 import '../../../viewmodels/data_controller.dart';
 import 'package:lottie/lottie.dart';
 
-class loading_screen extends StatefulWidget {
-  const loading_screen({super.key});
+class LoadingScreen extends StatefulWidget {
+  const LoadingScreen({super.key});
 
   @override
-  State<loading_screen> createState() => _loading_screenState();
+  State<LoadingScreen> createState() => _LoadingScreenState();
 }
 
-class _loading_screenState extends State<loading_screen> {
+class _LoadingScreenState extends State<LoadingScreen> {
   late Datacontroller data;
   @override
   void initState() {
@@ -18,6 +18,7 @@ class _loading_screenState extends State<loading_screen> {
     super.initState();
     data = Get.find<Datacontroller>();
   }
+
   @override
   Widget build(BuildContext context) {
     double size = data.size;
@@ -27,7 +28,7 @@ class _loading_screenState extends State<loading_screen> {
         body: Stack(
           children: [
             Container(
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
@@ -53,7 +54,7 @@ class _loading_screenState extends State<loading_screen> {
                   textAlign: TextAlign.left,
                   '"Bringing wellness\n to your fingertips..."',
                   style: TextStyle(
-                    color: Color(0xFF005014),
+                    color: const Color(0xFF005014),
                     fontWeight: FontWeight.w600,
                     fontSize: size / 18,
                   ),

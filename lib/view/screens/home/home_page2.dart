@@ -4,7 +4,7 @@ import 'package:sanjeevika/view/screens/appointments/appointment_page.dart';
 import 'package:sanjeevika/view/screens/medicine/refill_page.dart';
 import 'package:sanjeevika/view/screens/chat/ai_chat_screen.dart';
 import 'package:sanjeevika/view/screens/emergency/emergency.dart';
-import 'package:sanjeevika/utils/functions_uses.dart';
+import 'package:sanjeevika/utils/ui_helpers.dart';
 import 'package:get/get.dart';
 
 class QuickAccessSection extends StatefulWidget {
@@ -56,11 +56,11 @@ class _QuickAccessSectionState extends State<QuickAccessSection> {
         ),
       ),
       child: Padding(
-        padding: EdgeInsets.only(left: 6),
+        padding: const EdgeInsets.only(left: 6),
         child: Row(
           children: [
             Image(
-              image: AssetImage("assets/images/q.png"),
+              image: const AssetImage("assets/images/q.png"),
               width: width * 0.038,
             ),
             Text(
@@ -86,11 +86,11 @@ class _QuickAccessSectionState extends State<QuickAccessSection> {
             height: height,
             backgroundColor: Colors.blue.shade600,
             icon: Icons.calendar_today_outlined,
-            iconColor: Color(0xff00428D),
+            iconColor: const Color(0xff00428D),
             title: "APPOINTMENTS",
             subtitle: "4 Active",
             onTap: () => _navigateToPage(context, const AppointmentPage()),
-            fontcolor: Color(0xff00428D),
+            fontcolor: const Color(0xff00428D),
           ),
         ),
         SizedBox(width: width * 0.029),
@@ -101,14 +101,14 @@ class _QuickAccessSectionState extends State<QuickAccessSection> {
             height: height,
             backgroundColor: Colors.green,
             icon: Icons.medical_information_outlined,
-            iconColor: Color(0xff065C00),
+            iconColor: const Color(0xff065C00),
             title: "REFILLS",
             subtitle: "2 Due Soon",
             onTap: () => _navigateToPage(context, const RefillPage()),
-            fontcolor: Color(0xff065C00),
+            fontcolor: const Color(0xff065C00),
             colors: [
-              Color(0xff00DCE0),
-              Color(0xff1AFF7D),
+              const Color(0xff00DCE0),
+              const Color(0xff1AFF7D),
             ],
           ),
         ),
@@ -126,15 +126,15 @@ class _QuickAccessSectionState extends State<QuickAccessSection> {
             height: height,
             backgroundColor: Colors.pink,
             icon: Icons.chat_bubble_outline,
-            iconColor: Color(0xff650083),
+            iconColor: const Color(0xff650083),
             title: "AI ASSISTANT",
             subtitle: "Ask Anything",
             onTap: () => _navigateToPage(context, const AiPage()),
-            fontcolor: Color(0xff650083),
+            fontcolor: const Color(0xff650083),
             colors: [
-              Color(0xffCB94FF),
-              Color(0xffFF8EE3),
-              Color(0xffF8A9FF),
+              const Color(0xffCB94FF),
+              const Color(0xffFF8EE3),
+              const Color(0xffF8A9FF),
             ],
           ),
         ),
@@ -146,15 +146,15 @@ class _QuickAccessSectionState extends State<QuickAccessSection> {
             height: height,
             backgroundColor: Colors.red,
             icon: Icons.warning_amber_outlined,
-            iconColor: Color(0xff570000),
+            iconColor: const Color(0xff570000),
             title: "EMERGENCY",
             subtitle: "SOS Help",
             onTap: () => _navigateToPage(context, const EmergencyPage()),
-            fontcolor: Color(0xff570000),
+            fontcolor: const Color(0xff570000),
             colors: [
-              Color(0xffFFB17C),
-              Color(0xffFFA389),
-              Color(0xffFF7C7C),
+              const Color(0xffFFB17C),
+              const Color(0xffFFA389),
+              const Color(0xffFF7C7C),
             ],
           ),
         ),
@@ -182,7 +182,7 @@ class _QuickAccessSectionState extends State<QuickAccessSection> {
     return GestureDetector(
       onTap: onTap,
       child: Card(
-        margin: EdgeInsets.all(0),
+        margin: const EdgeInsets.all(0),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(width * 0.067),
         ),

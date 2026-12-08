@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sanjeevika/services/patient_crud.dart';
-import '../../../utils/functions_uses.dart';
+import '../../../utils/ui_helpers.dart';
 import 'package:sanjeevika/services/user_session.dart';
 
 class MyProfilePage extends StatefulWidget {
@@ -68,7 +68,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
       final patientDatabase = PatientDatabase();
       final data = await patientDatabase.getPatientProfile();
 
-      print('Loaded profile data: $data');
+      debugPrint('Loaded profile data: $data');
 
       if (data != null && data['personalInfo'] != null) {
         final personalInfo = data['personalInfo'];
@@ -96,15 +96,15 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
           _isLoadingData = false;
         });
 
-        print('Profile data loaded successfully');
+        debugPrint('Profile data loaded successfully');
       } else {
-        print('No profile data found or personalInfo is null');
+        debugPrint('No profile data found or personalInfo is null');
         setState(() {
           _isLoadingData = false;
         });
       }
     } catch (e) {
-      print('Error loading user data: $e');
+      debugPrint('Error loading user data: $e');
       setState(() {
         _isLoadingData = false;
       });
@@ -152,7 +152,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
                 valueColor:
                     AlwaysStoppedAnimation<Color>(Colors.green.shade600),
               ),
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
               Text(
                 'Loading your profile...',
                 style: TextStyle(
@@ -243,10 +243,10 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.grey.withOpacity(0.3),
+                  color: Colors.grey.withValues(alpha: 0.3),
                   spreadRadius: 2,
                   blurRadius: 8,
-                  offset: Offset(0, 2),
+                  offset: const Offset(0, 2),
                 ),
               ],
             ),
@@ -318,17 +318,17 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
         borderRadius: BorderRadius.circular(width * 0.04),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 5,
-            offset: Offset(0, 2),
+            offset: const Offset(0, 2),
           ),
         ],
       ),
       child: Column(
         children: [
           TextFormField(
-            controller: _controllers['name']!,
+            controller: _controllers['name'],
             enabled: _isEditing,
             style: style_(fontSize: width * 0.04),
             decoration: InputDecoration(
@@ -353,7 +353,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
             children: [
               Expanded(
                 child: TextFormField(
-                  controller: _controllers['age']!,
+                  controller: _controllers['age'],
                   enabled: _isEditing,
                   keyboardType: TextInputType.number,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -373,7 +373,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
               SizedBox(width: width * 0.04),
               Expanded(
                 child: DropdownButtonFormField<String>(
-                  value: _selectedBloodGroup,
+                  initialValue: _selectedBloodGroup,
                   style: style_(fontSize: width * 0.04, color: Colors.black),
                   decoration: InputDecoration(
                     labelText: 'Blood Group *',
@@ -411,7 +411,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
           ),
           SizedBox(height: height * 0.02),
           TextFormField(
-            controller: _controllers['dob']!,
+            controller: _controllers['dob'],
             enabled: _isEditing,
             readOnly: true,
             style: style_(fontSize: width * 0.04),
@@ -442,7 +442,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
           ),
           SizedBox(height: height * 0.02),
           DropdownButtonFormField<String>(
-            value: _selectedGender,
+            initialValue: _selectedGender,
             style: style_(fontSize: width * 0.04, color: Colors.black),
             decoration: InputDecoration(
               labelText: 'Gender *',
@@ -483,17 +483,17 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
         borderRadius: BorderRadius.circular(width * 0.04),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 5,
-            offset: Offset(0, 2),
+            offset: const Offset(0, 2),
           ),
         ],
       ),
       child: Column(
         children: [
           TextFormField(
-            controller: _controllers['email']!,
+            controller: _controllers['email'],
             enabled: _isEditing,
             keyboardType: TextInputType.emailAddress,
             style: style_(fontSize: width * 0.04),
@@ -516,7 +516,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
           ),
           SizedBox(height: height * 0.02),
           TextFormField(
-            controller: _controllers['mobile']!,
+            controller: _controllers['mobile'],
             enabled: _isEditing,
             keyboardType: TextInputType.phone,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -534,7 +534,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
           ),
           SizedBox(height: height * 0.02),
           TextFormField(
-            controller: _controllers['address']!,
+            controller: _controllers['address'],
             enabled: _isEditing,
             maxLines: 3,
             style: style_(fontSize: width * 0.04),
@@ -576,7 +576,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
                 ? SizedBox(
                     height: width * 0.05,
                     width: width * 0.05,
-                    child: CircularProgressIndicator(
+                    child: const CircularProgressIndicator(
                       valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
                       strokeWidth: 2,
                     ),
@@ -698,7 +698,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
           Container(
             padding: EdgeInsets.all(width * 0.04),
             decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
+              color: color.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(width * 0.04),
             ),
             child: Icon(
@@ -752,7 +752,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
       builder: (context, child) {
         return Theme(
           data: Theme.of(context).copyWith(
-            colorScheme: ColorScheme.light(primary: Colors.green),
+            colorScheme: const ColorScheme.light(primary: Colors.green),
           ),
           child: child!,
         );
@@ -817,7 +817,7 @@ class _FixedMyProfilePageState extends State<MyProfilePage>
         });
         _showSuccessSnackBar('Profile saved successfully!');
       } else {
-        print('Profile update failed.');
+        debugPrint('Profile update failed.');
         setState(() => _isLoading = false);
         _showErrorSnackBar('Failed to save profile. Please try again.');
       }

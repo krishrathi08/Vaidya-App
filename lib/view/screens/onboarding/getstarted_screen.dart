@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sanjeevika/view/widgets/common/loading_screen.dart';
-import 'package:sanjeevika/view/screens/profile/yajurnew_information_form.dart';
+import 'package:sanjeevika/view/screens/profile/information_form_page.dart';
 import '../../../viewmodels/data_controller.dart';
 
-class getstartedscreen extends StatefulWidget {
-  const getstartedscreen({super.key});
+class GetStartedScreen extends StatefulWidget {
+  const GetStartedScreen({super.key});
 
   @override
-  State<getstartedscreen> createState() => _getstartedscreenState();
+  State<GetStartedScreen> createState() => _GetStartedScreenState();
 }
 
-class _getstartedscreenState extends State<getstartedscreen> {
+class _GetStartedScreenState extends State<GetStartedScreen> {
   // Removed: final data = Get.find<Datacontroller>();
 
   @override
@@ -92,7 +92,7 @@ class _getstartedscreenState extends State<getstartedscreen> {
                       backgroundColor: const Color(0xff22C55E),
                     ),
                     onPressed: () {
-                      Get.find<Datacontroller>().getstartedclicked();
+                      Get.find<Datacontroller>().getStartedClicked();
                       navigateWithLoading();
                     },
                     child: const Text(
@@ -115,7 +115,7 @@ class _getstartedscreenState extends State<getstartedscreen> {
 
 void navigateWithLoading() async {
   Get.dialog(
-    loading_screen(),
+    const LoadingScreen(),
     barrierDismissible: false,
   );
 
@@ -124,7 +124,7 @@ void navigateWithLoading() async {
   Get.back();
 
   Get.to(
-    () => InformationForm(),
+    () => const InformationForm(),
     transition: Transition.rightToLeft,
     duration: const Duration(milliseconds: 350),
   );

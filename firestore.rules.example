@@ -1,0 +1,26 @@
+rules_version = '2';
+
+// EXAMPLE ONLY. This file is not deployed by anything in this repo.
+//
+// The app stores each patient under /patients/{patientCode}. The code is derived
+// from name, date of birth and blood group, so it is NOT a secret and must never
+// be the only thing protecting a document.
+//
+// These rules assume each document carries an `ownerUid` field set to the
+// Firebase Auth uid that created it. The current app does not write that field
+// yet (see docs/DATA_MODEL.md and SECURITY.md), so adopt the rules together with
+// that change, otherwise existing documents become unreadable.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /patients/{patientCode} {
+      allow create: if request.auth != null
+                    && request.resource.data.ownerUid == request.auth.uid;
+      allow read, update, delete: if request.auth != null
+                    && resource.data.ownerUid == request.auth.uid;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sanjeevika/utils/functions_uses.dart';
+import 'package:sanjeevika/utils/ui_helpers.dart';
 import 'package:sanjeevika/services/patient_crud.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -37,7 +37,7 @@ class _EmergencyPageState extends State<EmergencyPage> {
         isLoading = false;
       });
     } catch (e) {
-      print('Error loading emergency contacts: $e');
+      debugPrint('Error loading emergency contacts: $e');
       setState(() {
         isLoading = false;
       });
@@ -49,8 +49,9 @@ class _EmergencyPageState extends State<EmergencyPage> {
     if (await canLaunchUrl(url)) {
       await launchUrl(url);
     } else {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not launch dialer')),
+        const SnackBar(content: Text('Could not launch dialer')),
       );
     }
   }
@@ -107,7 +108,7 @@ class _EmergencyPageState extends State<EmergencyPage> {
                     color: Colors.red[600], size: width * 0.06),
                 SizedBox(width: width * 0.02),
                 Image(
-                  image: AssetImage("assets/images/q.png"),
+                  image: const AssetImage("assets/images/q.png"),
                   width: width * 0.038,
                 ),
                 Text(
@@ -168,7 +169,7 @@ class _EmergencyPageState extends State<EmergencyPage> {
             ),
             SizedBox(height: height * 0.02),
             if (isLoading)
-              Center(
+              const Center(
                 child: CircularProgressIndicator(
                   valueColor: AlwaysStoppedAnimation<Color>(Colors.red),
                 ),
@@ -231,7 +232,7 @@ class _EmergencyPageState extends State<EmergencyPage> {
           borderRadius: BorderRadius.circular(width * 0.025),
           boxShadow: [
             BoxShadow(
-                color: color.withOpacity(0.3),
+                color: color.withValues(alpha: 0.3),
                 blurRadius: 8,
                 offset: const Offset(0, 4)),
           ],
@@ -281,7 +282,7 @@ class _EmergencyPageState extends State<EmergencyPage> {
           border: Border.all(color: const Color(0xFFFCA5A5)),
           boxShadow: [
             BoxShadow(
-                color: Colors.black.withOpacity(0.05),
+                color: Colors.black.withValues(alpha: 0.05),
                 blurRadius: 4,
                 offset: const Offset(0, 2))
           ],

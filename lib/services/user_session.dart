@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:get/get.dart';
 import 'package:sanjeevika/viewmodels/data_controller.dart';
@@ -33,12 +34,13 @@ class UserSession {
 
       // Update the data controller
       final dataController = Get.find<Datacontroller>();
-      dataController.patient_ID.value = patientId;
-      dataController.set_patient_email(email);
+      dataController.patientId.value = patientId;
+      dataController.setPatientEmail(email);
 
-      print('Enhanced user session saved successfully: $patientId, $email');
+      debugPrint(
+          'Enhanced user session saved successfully: $patientId, $email');
     } catch (e) {
-      print('Error saving enhanced user session: $e');
+      debugPrint('Error saving enhanced user session: $e');
     }
   }
 
@@ -48,9 +50,9 @@ class UserSession {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_profileDataKey, jsonEncode(profileData));
       await prefs.setString(_lastSyncKey, DateTime.now().toIso8601String());
-      print('Profile data saved to local storage');
+      debugPrint('Profile data saved to local storage');
     } catch (e) {
-      print('Error saving profile data: $e');
+      debugPrint('Error saving profile data: $e');
     }
   }
 
@@ -65,7 +67,7 @@ class UserSession {
       }
       return null;
     } catch (e) {
-      print('Error getting local profile data: $e');
+      debugPrint('Error getting local profile data: $e');
       return null;
     }
   }
@@ -83,22 +85,22 @@ class UserSession {
         if (patientId != null && patientId.isNotEmpty) {
           // Restore patient ID and email in data controller
           final dataController = Get.find<Datacontroller>();
-          dataController.patient_ID.value = patientId;
+          dataController.patientId.value = patientId;
 
           if (email != null && email.isNotEmpty) {
-            dataController.set_patient_email(email);
+            dataController.setPatientEmail(email);
           }
 
           // Try to sync with Firestore and update local data
           await _syncProfileData();
 
-          print('Enhanced user session restored: $patientId, $email');
+          debugPrint('Enhanced user session restored: $patientId, $email');
           return true;
         }
       }
       return false;
     } catch (e) {
-      print('Error checking enhanced user session: $e');
+      debugPrint('Error checking enhanced user session: $e');
       return false;
     }
   }
@@ -119,19 +121,19 @@ class UserSession {
 
       // Update data controller values
       if (name != null) {
-        dataController.set_patient_name(name);
+        dataController.setPatientName(name);
       }
       if (phone != null) {
-        dataController.set_patient_phonenumber(phone);
+        dataController.setPatientPhoneNumber(phone);
       }
       if (dob != null) {
-        dataController.set_patient_dob(dob);
+        dataController.setPatientDob(dob);
       }
       if (bloodGroup != null) {
-        dataController.set_patient_blood_group(bloodGroup);
+        dataController.setPatientBloodGroup(bloodGroup);
       }
       if (email != null) {
-        dataController.set_patient_email(email);
+        dataController.setPatientEmail(email);
       }
 
       // Get current profile data and update it
@@ -157,9 +159,9 @@ class UserSession {
         await saveProfileData(currentProfileData);
       }
 
-      print('User profile updated in session successfully');
+      debugPrint('User profile updated in session successfully');
     } catch (e) {
-      print('Error updating user profile in session: $e');
+      debugPrint('Error updating user profile in session: $e');
     }
   }
 
@@ -171,10 +173,10 @@ class UserSession {
 
       if (firestoreData != null) {
         await saveProfileData(firestoreData);
-        print('Profile data synced from Firestore');
+        debugPrint('Profile data synced from Firestore');
       }
     } catch (e) {
-      print('Error syncing profile data: $e');
+      debugPrint('Error syncing profile data: $e');
     }
   }
 
@@ -184,7 +186,7 @@ class UserSession {
       final prefs = await SharedPreferences.getInstance();
       return prefs.getString(_patientIdKey);
     } catch (e) {
-      print('Error getting patient ID: $e');
+      debugPrint('Error getting patient ID: $e');
       return null;
     }
   }
@@ -195,7 +197,7 @@ class UserSession {
       final prefs = await SharedPreferences.getInstance();
       return prefs.getString(_userEmailKey);
     } catch (e) {
-      print('Error getting user email: $e');
+      debugPrint('Error getting user email: $e');
       return null;
     }
   }
@@ -212,11 +214,11 @@ class UserSession {
 
       // Clear data controller
       final dataController = Get.find<Datacontroller>();
-      dataController.patient_ID.value = '';
+      dataController.patientId.value = '';
 
-      print('Enhanced user session cleared successfully');
+      debugPrint('Enhanced user session cleared successfully');
     } catch (e) {
-      print('Error clearing enhanced user session: $e');
+      debugPrint('Error clearing enhanced user session: $e');
     }
   }
 
@@ -228,7 +230,7 @@ class UserSession {
       String? patientId = prefs.getString(_patientIdKey);
       return isLoggedIn && patientId != null && patientId.isNotEmpty;
     } catch (e) {
-      print('Error checking session validity: $e');
+      debugPrint('Error checking session validity: $e');
       return false;
     }
   }
@@ -239,7 +241,7 @@ class UserSession {
       await _syncProfileData();
       return await getLocalProfileData();
     } catch (e) {
-      print('Error in force sync: $e');
+      debugPrint('Error in force sync: $e');
       return null;
     }
   }
@@ -251,11 +253,11 @@ class UserSession {
       await prefs.setString(_userEmailKey, email);
 
       final dataController = Get.find<Datacontroller>();
-      dataController.set_patient_email(email);
+      dataController.setPatientEmail(email);
 
-      print('Session email updated successfully');
+      debugPrint('Session email updated successfully');
     } catch (e) {
-      print('Error updating session email: $e');
+      debugPrint('Error updating session email: $e');
     }
   }
 
@@ -269,7 +271,7 @@ class UserSession {
         'lastSync': prefs.getString(_lastSyncKey),
       };
     } catch (e) {
-      print('Error getting current session info: $e');
+      debugPrint('Error getting current session info: $e');
       return {
         'patientId': null,
         'email': null,

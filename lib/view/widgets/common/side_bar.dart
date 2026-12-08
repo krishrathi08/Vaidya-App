@@ -4,10 +4,8 @@ import 'package:sanjeevika/viewmodels/data_controller.dart';
 import 'package:sanjeevika/view/screens/emergency/emergency.dart';
 import 'package:sanjeevika/view/screens/auth/login_page.dart';
 import 'package:get/get.dart';
-import 'package:sanjeevika/view/screens/profile/yajurnew_information_form.dart';
-import 'package:sanjeevika/view/screens/medicine/my_medicine.dart';
-import 'package:sanjeevika/view/screens/profile/yajurnew_myprofile.dart';
-import 'package:sanjeevika/utils/functions_uses.dart';
+import 'package:sanjeevika/view/screens/profile/information_form_page.dart';
+import 'package:sanjeevika/utils/ui_helpers.dart';
 
 class CustomSideBar extends StatefulWidget {
   const CustomSideBar({super.key});
@@ -74,7 +72,7 @@ class _CustomSideBarState extends State<CustomSideBar> {
         ),
         boxShadow: [
           BoxShadow(
-            color: CustomSideBar._primaryGreen.withOpacity(0.1),
+            color: CustomSideBar._primaryGreen.withValues(alpha: 0.1),
             blurRadius: 8,
             offset: const Offset(0, 4),
           ),
@@ -137,7 +135,7 @@ class _CustomSideBarState extends State<CustomSideBar> {
                 vertical: height * 0.015, // 1.5% of screen height
               ),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.4),
+                color: Colors.white.withValues(alpha: 0.4),
                 borderRadius:
                     BorderRadius.circular(width * 0.03), // 3% of screen width
                 border: Border.all(color: const Color(0xff97FF8D)),
@@ -188,7 +186,7 @@ class _CustomSideBarState extends State<CustomSideBar> {
               icon: Icons.edit,
               title: 'Edit Patient Details',
               onTap: () => Get.to(
-                InformationForm(),
+                const InformationForm(),
                 transition: Transition.leftToRight,
                 duration: const Duration(milliseconds: 350),
               ),
@@ -197,7 +195,7 @@ class _CustomSideBarState extends State<CustomSideBar> {
               icon: Icons.chat_bubble_outline,
               title: 'AI Assistant',
               onTap: () => Get.to(
-                AiPage(),
+                const AiPage(),
                 transition: Transition.leftToRight,
                 duration: const Duration(milliseconds: 350),
               ),
@@ -206,7 +204,7 @@ class _CustomSideBarState extends State<CustomSideBar> {
               icon: Icons.emergency_rounded,
               title: 'Emergency Contacts',
               onTap: () => Get.to(
-                EmergencyPage(),
+                const EmergencyPage(),
                 transition: Transition.leftToRight,
               ),
             ),
@@ -238,7 +236,7 @@ class _CustomSideBarState extends State<CustomSideBar> {
                 style: TextStyle(
                   fontWeight: FontWeight.w500,
                   fontFamily: 'Montserrat',
-                  color: Color(0xff005014),
+                  color: const Color(0xff005014),
                   fontSize: width * 0.04,
                 ),
               )
@@ -284,8 +282,8 @@ class _CustomSideBarState extends State<CustomSideBar> {
           onTap: onTap,
           borderRadius:
               BorderRadius.circular(width * 0.03), // 3% of screen width
-          splashColor: CustomSideBar._lightGreen.withOpacity(0.3),
-          highlightColor: CustomSideBar._lightGreen.withOpacity(0.2),
+          splashColor: CustomSideBar._lightGreen.withValues(alpha: 0.3),
+          highlightColor: CustomSideBar._lightGreen.withValues(alpha: 0.2),
           child: Container(
             padding: EdgeInsets.symmetric(
               horizontal: width * 0.04, // 4% of screen width
@@ -296,7 +294,7 @@ class _CustomSideBarState extends State<CustomSideBar> {
                 Container(
                   padding: EdgeInsets.all(width * 0.02), // 2% of screen width
                   decoration: BoxDecoration(
-                    color: CustomSideBar._lightGreen.withOpacity(0.3),
+                    color: CustomSideBar._lightGreen.withValues(alpha: 0.3),
                     borderRadius: BorderRadius.circular(
                         width * 0.02), // 2% of screen width
                   ),
@@ -379,50 +377,6 @@ class _CustomSideBarState extends State<CustomSideBar> {
   void _navigateToHome(BuildContext context) {
     Navigator.pop(context);
     debugPrint('Navigating to Home');
-  }
-
-  void _navigateToProfile(BuildContext context) {
-    Navigator.pop(context);
-    Navigator.push(
-      context,
-      PageRouteBuilder(
-        pageBuilder: (context, animation, secondaryAnimation) =>
-            MyProfilePage(),
-        transitionsBuilder: (context, animation, secondaryAnimation, child) {
-          return SlideTransition(
-            position: animation.drive(
-              Tween(begin: const Offset(1.0, 0.0), end: Offset.zero),
-            ),
-            child: child,
-          );
-        },
-      ),
-    );
-  }
-
-  void _navigateToMedicine(BuildContext context) {
-    Navigator.pop(context);
-    Navigator.push(
-      context,
-      PageRouteBuilder(
-        pageBuilder: (context, animation, secondaryAnimation) =>
-            const MyMedicinePage(),
-        transitionsBuilder: (context, animation, secondaryAnimation, child) {
-          return SlideTransition(
-            position: animation.drive(
-              Tween(begin: const Offset(1.0, 0.0), end: Offset.zero),
-            ),
-            child: child,
-          );
-        },
-      ),
-    );
-  }
-
-  void _navigateToSettings(BuildContext context) {
-    Navigator.pop(context);
-    debugPrint('Navigating to Settings');
-    // TODO: Implement settings page navigation
   }
 
   void _handleLogout(BuildContext context) {
@@ -533,7 +487,7 @@ class _CustomSideBarState extends State<CustomSideBar> {
     debugPrint('User logged out successfully');
 
     // Navigate to login page and clear all previous routes
-    Get.offAll(() => LoginPage());
+    Get.offAll(() => const LoginPage());
 
     // Show success message
     ScaffoldMessenger.of(context).showSnackBar(

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import '../view/widgets/common/loading_screen.dart';
@@ -6,7 +7,7 @@ import 'package:get/get.dart';
 Future<UserCredential?> signInWithGoogle() async {
   // Show loading screen
   Get.dialog(
-    const loading_screen(),
+    const LoadingScreen(),
     barrierDismissible: false,
   );
 
@@ -34,13 +35,14 @@ Future<UserCredential?> signInWithGoogle() async {
     return results[0] as UserCredential?;
   } catch (e) {
     Get.back(); // Close loading screen on error
-    print('Error signing in with Google: $e');
+    debugPrint('Error signing in with Google: $e');
     return null;
   }
 }
 
 class PhoneAuthService {
-  final FirebaseAuth _auth = FirebaseAuth.instance;
+  // Looked up lazily so creating the service does not require Firebase.
+  FirebaseAuth get _auth => FirebaseAuth.instance;
 
   Future<void> verifyPhoneNumber({
     required String phoneNumber,

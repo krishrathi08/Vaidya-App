@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sanjeevika/view/screens/onboarding/getstarted_screen.dart';
 import 'package:sanjeevika/view/widgets/common/loading_screen.dart';
-import '../../../utils/functions_uses.dart';
+import '../../../utils/ui_helpers.dart';
 import '../../../services/auth_functions.dart';
 import 'package:sanjeevika/viewmodels/data_controller.dart';
 import 'package:sanjeevika/services/user_session.dart'; // Updated import
@@ -11,7 +11,7 @@ class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
 
   @override
-  _LoginPageState createState() => _LoginPageState();
+  State<LoginPage> createState() => _LoginPageState();
 }
 
 class _LoginPageState extends State<LoginPage> {
@@ -30,7 +30,7 @@ class _LoginPageState extends State<LoginPage> {
     bool isLoggedIn = await UserSession.isUserLoggedIn();
     if (isLoggedIn) {
       // User is already logged in, navigate to home/getstarted screen
-      Get.off(() => getstartedscreen());
+      Get.off(() => const GetStartedScreen());
     }
   }
 
@@ -62,7 +62,7 @@ class _LoginPageState extends State<LoginPage> {
 
   void verifyOTP() async {
     if (_verificationId != null && otpController.text.trim().length == 6) {
-      Get.dialog(loading_screen());
+      Get.dialog(const LoadingScreen());
       final user = await _phoneAuthService.signInWithOTP(
         verificationId: _verificationId!,
         smsCode: otpController.text.trim(),
@@ -75,16 +75,18 @@ class _LoginPageState extends State<LoginPage> {
           email: user.email ?? phoneController.text.trim(),
         );
 
-        data.set_patient_email(user.email ?? phoneController.text.trim());
+        data.setPatientEmail(user.email ?? phoneController.text.trim());
 
+        if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Login successful!")),
+          const SnackBar(content: Text("Login successful!")),
         );
         navigateWithLoading();
       } else {
         Get.back(); // Close loading dialog
+        if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("OTP verification failed")),
+          const SnackBar(content: Text("OTP verification failed")),
         );
       }
     }
@@ -101,15 +103,17 @@ class _LoginPageState extends State<LoginPage> {
         email: user.email!,
       );
 
-      data.set_patient_email(user.email.toString());
+      data.setPatientEmail(user.email.toString());
 
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Signed in user as ${user.displayName}')),
       );
-      Get.off(getstartedscreen());
+      Get.off(const GetStartedScreen());
     } else {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Google sign-in cancelled or failed')),
+        const SnackBar(content: Text('Google sign-in cancelled or failed')),
       );
     }
   }
@@ -117,7 +121,6 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     double size = MediaQuery.of(context).size.width;
-    double height = MediaQuery.of(context).size.height;
 
     return SafeArea(
       top: false,
@@ -125,7 +128,7 @@ class _LoginPageState extends State<LoginPage> {
         body: Container(
           width: double.infinity,
           height: double.infinity,
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
@@ -137,7 +140,7 @@ class _LoginPageState extends State<LoginPage> {
           ),
           padding: const EdgeInsets.symmetric(horizontal: 30),
           child: SingleChildScrollView(
-            physics: BouncingScrollPhysics(),
+            physics: const BouncingScrollPhysics(),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -157,7 +160,7 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                 ),
                 SizedBox(height: size / 16),
-                Text(
+                const Text(
                   'Simplifying medication tracking and health support\n— smartly and safely.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -209,17 +212,18 @@ class _LoginPageState extends State<LoginPage> {
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(size / 20),
                           ),
-                          suffixIcon: phoneController.text.isNotEmpty &&
-                                  !codeSent
-                              ? IconButton(
-                                  onPressed: () {
-                                    setState(() {
-                                      phoneController.clear();
-                                    });
-                                  },
-                                  icon: Icon(Icons.clear, color: Colors.grey),
-                                )
-                              : null,
+                          suffixIcon:
+                              phoneController.text.isNotEmpty && !codeSent
+                                  ? IconButton(
+                                      onPressed: () {
+                                        setState(() {
+                                          phoneController.clear();
+                                        });
+                                      },
+                                      icon: const Icon(Icons.clear,
+                                          color: Colors.grey),
+                                    )
+                                  : null,
                         ),
                         keyboardType: TextInputType.phone,
                         onChanged: (value) {
@@ -228,8 +232,9 @@ class _LoginPageState extends State<LoginPage> {
                         validator: (value) {
                           if (value == null || value.isEmpty) {
                             return 'Please enter phone number';
-                          } else if (value.toString().length != 10)
+                          } else if (value.length != 10) {
                             return "Please enter a valid phone number";
+                          }
                           return null;
                         },
                       ),
@@ -243,9 +248,9 @@ class _LoginPageState extends State<LoginPage> {
                             }
                           },
                           style: ElevatedButton.styleFrom(
-                            padding: EdgeInsets.symmetric(vertical: 0),
+                            padding: const EdgeInsets.symmetric(vertical: 0),
                             minimumSize: Size(double.infinity, size / 9),
-                            backgroundColor: Color(0xff00A901),
+                            backgroundColor: const Color(0xff00A901),
                           ),
                           child: Text(
                             "Send Verification Code",
@@ -295,7 +300,7 @@ class _LoginPageState extends State<LoginPage> {
                             fillColor: Colors.white,
                             hintText: "Enter OTP",
                             border: OutlineInputBorder(
-                              borderSide: BorderSide(color: Colors.green),
+                              borderSide: const BorderSide(color: Colors.green),
                               borderRadius: BorderRadius.circular(size / 20),
                             ),
                             suffixIcon: otpController.text.isNotEmpty
@@ -305,7 +310,8 @@ class _LoginPageState extends State<LoginPage> {
                                         otpController.clear();
                                       });
                                     },
-                                    icon: Icon(Icons.clear, color: Colors.grey),
+                                    icon: const Icon(Icons.clear,
+                                        color: Colors.grey),
                                   )
                                 : null,
                           ),
@@ -329,10 +335,10 @@ class _LoginPageState extends State<LoginPage> {
                             }
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Color(0xff00A901),
+                            backgroundColor: const Color(0xff00A901),
                             minimumSize: Size(double.infinity, size / 9),
                           ),
-                          child: Text(
+                          child: const Text(
                             "Verify OTP",
                             style: TextStyle(color: Colors.white),
                           ),
@@ -396,7 +402,7 @@ class _LoginPageState extends State<LoginPage> {
 void navigateWithLoading() async {
   // Show the loading screen as a full dialog
   Get.dialog(
-    loading_screen(),
+    const LoadingScreen(),
     barrierDismissible: false,
   );
 
@@ -406,7 +412,7 @@ void navigateWithLoading() async {
   // Close the loading dialog
   Get.back();
 
-  Get.off(() => getstartedscreen(),
+  Get.off(() => const GetStartedScreen(),
       transition: Transition.rightToLeft,
-      duration: Duration(milliseconds: 350));
+      duration: const Duration(milliseconds: 350));
 }

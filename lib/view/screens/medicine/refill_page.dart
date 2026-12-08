@@ -1,7 +1,8 @@
+import 'package:sanjeevika/config/app_config.dart';
 import 'package:flutter/material.dart';
 import 'package:sanjeevika/services/patient_crud.dart';
 import 'package:url_launcher/url_launcher.dart';
-import '../../../utils/functions_uses.dart';
+import '../../../utils/ui_helpers.dart';
 
 // Reusable Medicine Order Card Widget
 class MedicineOrderCard extends StatelessWidget {
@@ -46,7 +47,7 @@ class MedicineOrderCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(width * 0.03),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: Colors.black.withValues(alpha: 0.05),
               blurRadius: 4,
               offset: const Offset(0, 2),
             ),
@@ -57,7 +58,7 @@ class MedicineOrderCard extends StatelessWidget {
             Container(
               width: width * 0.1,
               height: width * 0.1,
-              constraints: BoxConstraints(
+              constraints: const BoxConstraints(
                 minWidth: 35,
                 maxWidth: 50,
                 minHeight: 35,
@@ -138,8 +139,8 @@ class _RefillPageState extends State<RefillPage> {
   List<Map<String, dynamic>> medicines = [];
   bool isLoading = true;
 
-  // WhatsApp phone number (with country code) - Update this with your actual number
-  final String whatsappNumber = '919238262562';
+  // Pass --dart-define=REFILL_WHATSAPP=<country code + number> at build time.
+  final String whatsappNumber = AppConfig.refillWhatsapp;
 
   @override
   void initState() {
@@ -164,7 +165,7 @@ class _RefillPageState extends State<RefillPage> {
         isLoading = false;
       });
     } catch (e) {
-      print('Error loading medicines: $e');
+      debugPrint('Error loading medicines: $e');
       setState(() {
         isLoading = false;
       });
@@ -192,6 +193,16 @@ class _RefillPageState extends State<RefillPage> {
   }
 
   Future<void> _sendWhatsAppMessage(String medicineName, int quantity) async {
+    if (!AppConfig.hasRefillWhatsapp) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Refill requests are not set up in this build.'),
+          ),
+        );
+      }
+      return;
+    }
     try {
       String message = '''Hello! I would like to order a medicine refill:
 
@@ -655,7 +666,7 @@ Thank you!''';
                   borderRadius: BorderRadius.circular(width * 0.03),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.2),
+                      color: Colors.black.withValues(alpha: 0.2),
                       blurRadius: 8,
                       offset: const Offset(0, 4),
                     ),

@@ -1,12 +1,14 @@
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import 'package:sanjeevika/config/app_config.dart';
 import 'dart:convert';
 
-class ChatMessage {
+class AiMessage {
   final String role; // 'user' or 'model'
   final String content;
   final DateTime timestamp;
 
-  ChatMessage({
+  AiMessage({
     required this.role,
     required this.content,
     required this.timestamp,
@@ -20,8 +22,8 @@ class ChatMessage {
     };
   }
 
-  factory ChatMessage.fromJson(Map<String, dynamic> json) {
-    return ChatMessage(
+  factory AiMessage.fromJson(Map<String, dynamic> json) {
+    return AiMessage(
       role: json['role'],
       content: json['content'],
       timestamp: DateTime.parse(json['timestamp']),
@@ -30,13 +32,21 @@ class ChatMessage {
 }
 
 class SanjeevikaAIService {
-  // 🔑 REPLACE WITH YOUR ACTUAL API KEY
-  static const String _apiKey = "AIzaSyDDOrqVUUZk_Q6HzfY3seO6fmerI5Wpbls";
+  // Passed at build time: --dart-define=GEMINI_API_KEY=... (see AppConfig)
+  static const String _buildKey = AppConfig.geminiApiKey;
+
+  /// Test hooks: swap the HTTP client and the API key.
+  @visibleForTesting
+  static http.Client? clientOverride;
+  @visibleForTesting
+  static String? apiKeyOverride;
+
+  static String get _apiKey => apiKeyOverride ?? _buildKey;
   static const String _baseUrl =
       "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
 
   // Store conversation history
-  static List<ChatMessage> _conversationHistory = [];
+  static List<AiMessage> _conversationHistory = [];
 
   // System prompt for Sanjeevika Assistant
   static const String _systemPrompt =
@@ -124,42 +134,33 @@ class SanjeevikaAIService {
     
     If it may be urgent, calmly recommend calling a doctor or emergency service.""";
 
-  /// Initialize conversation with system prompt (call this once when starting a new chat)
+  static const String notConfiguredMessage =
+      'The assistant is not set up in this build yet, so I cannot answer questions right now.';
+
+  /// Start a fresh conversation (call when the chat screen opens).
   static void initializeConversation() {
     _conversationHistory.clear();
-    // Add system initialization
-    _conversationHistory.add(ChatMessage(
-      role: 'user',
-      content: _systemPrompt,
-      timestamp: DateTime.now(),
-    ));
-    _conversationHistory.add(ChatMessage(
-      role: 'model',
-      content: "Okay, I understand.",
-      timestamp: DateTime.now(),
-    ));
   }
 
   /// Main function to generate AI response with memory
   static Future<String> generateResponse(String userMessage) async {
+    if (!isApiKeyConfigured()) return notConfiguredMessage;
     try {
       // Add user message to history
-      _conversationHistory.add(ChatMessage(
+      _conversationHistory.add(AiMessage(
         role: 'user',
         content: userMessage,
         timestamp: DateTime.now(),
       ));
 
-      // Build contents array from conversation history
-      List<Map<String, dynamic>> contents = [];
-      contents.add({
-        "role": "user",
-        "parts": [
-          {"text": "$_systemPrompt\n\nUser: $userMessage"}
-        ]
-      });
+      // Keep the request small: only the most recent turns are sent.
+      trimConversationHistory();
 
-      for (ChatMessage message in _conversationHistory) {
+      // Build contents array from conversation history (the user message is
+      // already in the history, the system prompt goes in systemInstruction).
+      List<Map<String, dynamic>> contents = [];
+
+      for (AiMessage message in _conversationHistory) {
         contents.add({
           "role": message.role,
           "parts": [
@@ -168,29 +169,41 @@ class SanjeevikaAIService {
         });
       }
 
-      final response = await http.post(
-        Uri.parse('$_baseUrl?key=$_apiKey'),
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: jsonEncode({
-          "contents": contents,
-          "generationConfig": {
-            "temperature": 0.7,
-            "topK": 40,
-            "topP": 0.95,
-            "maxOutputTokens": 1024,
-          }
-        }),
-      );
+      final response = await (clientOverride ?? http.Client())
+          .post(
+            Uri.parse('$_baseUrl?key=$_apiKey'),
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: jsonEncode({
+              "systemInstruction": {
+                "parts": [
+                  {"text": _systemPrompt}
+                ]
+              },
+              "contents": contents,
+              "generationConfig": {
+                "temperature": 0.7,
+                "topK": 40,
+                "topP": 0.95,
+                "maxOutputTokens": 1024,
+              }
+            }),
+          )
+          .timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
-        String aiResponse =
-            data['candidates'][0]['content']['parts'][0]['text'];
+        final candidates = data['candidates'];
+        if (candidates is! List || candidates.isEmpty) {
+          // Happens when the reply is blocked by safety filters.
+          throw Exception('Gemini returned no candidates');
+        }
+        final String aiResponse =
+            candidates[0]['content']['parts'][0]['text'] as String;
 
         // Add AI response to history
-        _conversationHistory.add(ChatMessage(
+        _conversationHistory.add(AiMessage(
           role: 'model',
           content: aiResponse,
           timestamp: DateTime.now(),
@@ -198,16 +211,22 @@ class SanjeevikaAIService {
 
         return aiResponse;
       } else {
-        throw Exception('API Error: ${response.statusCode} - ${response.body}');
+        // Do not include response.body here: it can echo request details.
+        throw Exception('Gemini request failed (HTTP ${response.statusCode})');
       }
     } catch (e) {
-      print('AI Service Error: $e');
+      debugPrint('AI Service Error: ${e.runtimeType}');
+      // Drop the unanswered user turn so the history keeps alternating.
+      if (_conversationHistory.isNotEmpty &&
+          _conversationHistory.last.role == 'user') {
+        _conversationHistory.removeLast();
+      }
       return 'I apologize, but I\'m having trouble connecting right now. Please try again in a moment, or contact our support team if the issue persists.';
     }
   }
 
   /// Get conversation history
-  static List<ChatMessage> getConversationHistory() {
+  static List<AiMessage> getConversationHistory() {
     return List.from(_conversationHistory);
   }
 
@@ -225,26 +244,21 @@ class SanjeevikaAIService {
   static void loadConversationHistoryFromJson(
       List<Map<String, dynamic>> jsonHistory) {
     _conversationHistory =
-        jsonHistory.map((json) => ChatMessage.fromJson(json)).toList();
+        jsonHistory.map((json) => AiMessage.fromJson(json)).toList();
   }
 
-  /// Manage conversation length (optional - to prevent very long conversations)
+  /// Keep only the most recent messages so long chats do not grow forever.
   static void trimConversationHistory({int maxMessages = 50}) {
     if (_conversationHistory.length > maxMessages) {
-      // Keep system prompt (first 2 messages) and recent messages
-      List<ChatMessage> systemMessages = _conversationHistory.take(2).toList();
-      List<ChatMessage> recentMessages = _conversationHistory
-          .skip(_conversationHistory.length - (maxMessages - 2))
+      _conversationHistory = _conversationHistory
+          .skip(_conversationHistory.length - maxMessages)
           .toList();
-
-      _conversationHistory = [...systemMessages, ...recentMessages];
     }
   }
 
   /// Function to validate API key (optional)
   static bool isApiKeyConfigured() {
-    return _apiKey != "AIzaSyDDOrqVUUZk_Q6HzfY3seO6fmerI5Wpbls" &&
-        _apiKey.isNotEmpty;
+    return _apiKey.isNotEmpty;
   }
 
   /// Get count of messages in current conversation

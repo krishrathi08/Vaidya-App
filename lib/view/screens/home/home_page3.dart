@@ -1,39 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sanjeevika/services/patient_crud.dart';
+import '../../../utils/ui_helpers.dart';
 import '../../../viewmodels/data_controller.dart';
-
-class SizeConfig {
-  static late MediaQueryData _mediaQueryData;
-  static late double screenWidth;
-  static late double screenHeight;
-
-  static void init(BuildContext context) {
-    _mediaQueryData = MediaQuery.of(context);
-    screenWidth = _mediaQueryData.size.width * 0.95;
-    screenHeight = _mediaQueryData.size.height * 0.95;
-  }
-}
-
-TextStyle style_({
-  String fontFamily = 'Montserrat',
-  FontWeight fontWeight = FontWeight.w900,
-  double fontSize = 16.0,
-  Color color = Colors.black,
-}) {
-  return TextStyle(
-    fontFamily: fontFamily,
-    fontWeight: fontWeight,
-    fontSize: fontSize,
-    color: color,
-  );
-}
 
 class TodaysMedicationsSection extends StatefulWidget {
   const TodaysMedicationsSection({super.key});
 
   @override
-  _TodaysMedicationsSectionState createState() =>
+  State<TodaysMedicationsSection> createState() =>
       _TodaysMedicationsSectionState();
 }
 
@@ -51,7 +26,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
       });
       Navigator.pop(context);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        const SnackBar(
           content: Text('Medicine marked as taken!'),
           backgroundColor: Colors.green,
         ),
@@ -59,35 +34,35 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
     }
   }
 
-  List<Color> green_color = [
-    Color(0xffC6FFAA),
-    Color(0xffDBFFC3),
-    Color(0xffF1FFDC),
-    Color(0xffEDFFC2),
-    Color(0xffDFFFCF),
-    Color(0xffD3FFC5),
-    Color(0xffC9FF8F),
+  List<Color> greenColors = [
+    const Color(0xffC6FFAA),
+    const Color(0xffDBFFC3),
+    const Color(0xffF1FFDC),
+    const Color(0xffEDFFC2),
+    const Color(0xffDFFFCF),
+    const Color(0xffD3FFC5),
+    const Color(0xffC9FF8F),
   ];
 
-  List<Color> blue_color = [
-    Color(0xffB4FFF5),
-    Color(0xffA8FFCE),
-    Color(0xffCCFEFF),
-    Color(0xffB1FFD9),
-    Color(0xffC0F8EF),
-    Color(0xffC7FFF0),
-    Color(0xffBEFFE4),
+  List<Color> blueColors = [
+    const Color(0xffB4FFF5),
+    const Color(0xffA8FFCE),
+    const Color(0xffCCFEFF),
+    const Color(0xffB1FFD9),
+    const Color(0xffC0F8EF),
+    const Color(0xffC7FFF0),
+    const Color(0xffBEFFE4),
   ];
 
-  List<Color> red_color = [
-    Color(0xffFFC8C8),
-    Color(0xffFFD7C7),
-    Color(0xffFFCECE),
-    Color(0xffFFDAC9),
-    Color(0xffFFD7CC),
-    Color(0xffFFE5DA),
-    Color(0xffFFE6E6),
-    Color(0xffFFB8B8),
+  List<Color> redColors = [
+    const Color(0xffFFC8C8),
+    const Color(0xffFFD7C7),
+    const Color(0xffFFCECE),
+    const Color(0xffFFDAC9),
+    const Color(0xffFFD7CC),
+    const Color(0xffFFE5DA),
+    const Color(0xffFFE6E6),
+    const Color(0xffFFB8B8),
   ];
 
   @override
@@ -107,7 +82,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
         isLoading = false;
       });
     } catch (e) {
-      print('Error loading today\'s medications: $e');
+      debugPrint('Error loading today\'s medications: $e');
       setState(() {
         isLoading = false;
       });
@@ -152,7 +127,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
           Container(
             height: width * 0.4,
             margin: EdgeInsets.symmetric(horizontal: width * 0.02),
-            child: Center(
+            child: const Center(
               child: CircularProgressIndicator(
                 valueColor: AlwaysStoppedAnimation<Color>(Colors.green),
               ),
@@ -163,13 +138,13 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
             height: width * 0.4,
             margin: EdgeInsets.symmetric(horizontal: width * 0.02),
             decoration: BoxDecoration(
-              gradient: LinearGradient(colors: green_color),
+              gradient: LinearGradient(colors: greenColors),
               borderRadius: BorderRadius.circular(width * 0.04),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
+                  color: Colors.black.withValues(alpha: 0.1),
                   blurRadius: 4,
-                  offset: Offset(0, 2),
+                  offset: const Offset(0, 2),
                 ),
               ],
             ),
@@ -192,7 +167,6 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
 
   Widget _buildStackedCards() {
     double width = SizeConfig.screenWidth;
-    double height = SizeConfig.screenHeight;
 
     return GestureDetector(
       onTap: () => _showMedicationBottomSheet(),
@@ -215,10 +189,10 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
                   width * 0.82,
                   0.6,
                   medications[2]['status'] == 'taken'
-                      ? green_color
+                      ? greenColors
                       : medications[2]['status'] == 'pending'
-                          ? blue_color
-                          : red_color,
+                          ? blueColors
+                          : redColors,
                 ),
               ),
             if (medications.length > 1)
@@ -235,10 +209,10 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
                   width * 0.85,
                   0.8,
                   medications[1]['status'] == 'taken'
-                      ? green_color
+                      ? greenColors
                       : medications[1]['status'] == 'pending'
-                          ? blue_color
-                          : red_color,
+                          ? blueColors
+                          : redColors,
                 ),
               ),
             if (medications.isNotEmpty)
@@ -255,10 +229,10 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
                   width * 0.88,
                   1.0,
                   medications[0]['status'] == 'taken'
-                      ? green_color
+                      ? greenColors
                       : medications[0]['status'] == 'pending'
-                          ? blue_color
-                          : red_color,
+                          ? blueColors
+                          : redColors,
                 ),
               ),
           ],
@@ -292,9 +266,9 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
           borderRadius: BorderRadius.circular(width / 15),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.1),
+              color: Colors.black.withValues(alpha: 0.1),
               blurRadius: 4,
-              offset: Offset(0, 2),
+              offset: const Offset(0, 2),
             ),
           ],
         ),
@@ -352,7 +326,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
                     style: style_(
                       fontSize: width * 0.035,
                       fontWeight: FontWeight.w900,
-                      color: Color(0xff08009C),
+                      color: const Color(0xff08009C),
                     ),
                   ),
                   SizedBox(height: height * 0.005),
@@ -361,7 +335,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
                     style: style_(
                       fontSize: width * 0.035,
                       fontWeight: FontWeight.w900,
-                      color: Color(0xff004B79),
+                      color: const Color(0xff004B79),
                     ),
                   ),
                 ],
@@ -372,17 +346,17 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
               height: width * 0.25,
               decoration: BoxDecoration(
                 color: status == 'taken'
-                    ? Color(0xffF2FFEC)
+                    ? const Color(0xffF2FFEC)
                     : status == 'missed'
-                        ? Color(0xffFFF6F6)
-                        : Color(0xffEAFDFF),
+                        ? const Color(0xffFFF6F6)
+                        : const Color(0xffEAFDFF),
                 borderRadius: BorderRadius.circular(width * 0.05),
                 border: Border.all(
                     color: status == 'taken'
-                        ? Color(0xff73DD69)
+                        ? const Color(0xff73DD69)
                         : status == 'missed'
-                            ? Color(0xffFF7676)
-                            : Color(0xff5BE3C3),
+                            ? const Color(0xffFF7676)
+                            : const Color(0xff5BE3C3),
                     width: 2),
               ),
               child: Column(
@@ -394,8 +368,8 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
                       fontSize: width * 0.055,
                       fontWeight: FontWeight.bold,
                       color: status == 'taken'
-                          ? Color(0xff205100)
-                          : Color(0xff00929A),
+                          ? const Color(0xff205100)
+                          : const Color(0xff00929A),
                     ),
                   ),
                   if (takenTime.isNotEmpty)
@@ -431,7 +405,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
     return Container(
       height: height * 0.7,
       decoration: BoxDecoration(
-        color: Color(0xffF6FFF1),
+        color: const Color(0xffF6FFF1),
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(width * 0.08),
           topRight: Radius.circular(width * 0.08),
@@ -469,7 +443,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
                     ),
                   )
                 : ListView.builder(
-                    physics: BouncingScrollPhysics(),
+                    physics: const BouncingScrollPhysics(),
                     padding: EdgeInsets.symmetric(horizontal: width * 0.04),
                     itemCount: medications.length + 1,
                     itemBuilder: (context, index) {
@@ -487,14 +461,10 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
   }
 
   Widget _buildBottomSheetMedicationCard(Map<String, dynamic> medication) {
-    double width = SizeConfig.screenWidth;
-    double height = SizeConfig.screenHeight;
     {
       double width = SizeConfig.screenWidth;
       double height = SizeConfig.screenHeight;
 
-      Color cardColor;
-      Color statusColor;
       String statusText;
       String buttonText;
       Color buttontextcolor;
@@ -504,28 +474,28 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
 
       switch (medication['status']) {
         case 'taken':
-          colors = green_color;
+          colors = greenColors;
           statusText = 'TAKEN';
           buttonText = 'TAKEN';
-          buttontextcolor = Color(0xff205100);
-          borderColor = Color(0xff73DD69);
-          buttonfillcolor = Color(0xffF2FFEC);
+          buttontextcolor = const Color(0xff205100);
+          borderColor = const Color(0xff73DD69);
+          buttonfillcolor = const Color(0xffF2FFEC);
           break;
         case 'pending':
-          colors = blue_color;
+          colors = blueColors;
           statusText = 'TAP TO';
           buttonText = 'TAKE NOW';
-          buttontextcolor = Color(0xff00929A);
-          borderColor = Color(0xff5BE3C3);
-          buttonfillcolor = Color(0xffEAFDFF);
+          buttontextcolor = const Color(0xff00929A);
+          borderColor = const Color(0xff5BE3C3);
+          buttonfillcolor = const Color(0xffEAFDFF);
           break;
         case 'missed':
-          colors = red_color;
+          colors = redColors;
           statusText = 'MISSED';
           buttonText = 'MISSED';
-          buttontextcolor = Color(0xffFF0004);
-          borderColor = Color(0xffFF7676);
-          buttonfillcolor = Color(0xffFFF6F6);
+          buttontextcolor = const Color(0xffFF0004);
+          borderColor = const Color(0xffFF7676);
+          buttonfillcolor = const Color(0xffFFF6F6);
           break;
         default:
           colors = [Colors.grey.shade200, Colors.grey.shade300];
@@ -545,9 +515,9 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
           borderRadius: BorderRadius.circular(width * 0.055),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.1),
+              color: Colors.black.withValues(alpha: 0.1),
               blurRadius: 10,
-              offset: Offset(0, 5),
+              offset: const Offset(0, 5),
             ),
           ],
         ),
@@ -605,7 +575,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
                     style: style_(
                       fontSize: width * 0.037,
                       fontWeight: FontWeight.w900,
-                      color: Color(0xff08009C),
+                      color: const Color(0xff08009C),
                     ),
                   ),
                   SizedBox(height: height * 0.005),
@@ -614,7 +584,7 @@ class _TodaysMedicationsSectionState extends State<TodaysMedicationsSection> {
                     style: style_(
                       fontSize: width * 0.037,
                       fontWeight: FontWeight.w900,
-                      color: Color(0xff004B79),
+                      color: const Color(0xff004B79),
                     ),
                   ),
                 ],

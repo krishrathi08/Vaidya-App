@@ -1,126 +1,183 @@
 import 'package:flutter/material.dart';
+
 import '../../../models/chat_message.dart';
 
 class ChatBubble extends StatelessWidget {
   final ChatMessage message;
-  final bool isLoading;
 
-  const ChatBubble({
-    super.key,
-    required this.message,
-    this.isLoading = false,
-  });
+  const ChatBubble({super.key, required this.message});
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
-        mainAxisAlignment:
-            message.isUser ? MainAxisAlignment.end : MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
+      padding: EdgeInsets.symmetric(vertical: size.height * 0.006),
+      child: Column(
+        crossAxisAlignment:
+            message.isBot ? CrossAxisAlignment.start : CrossAxisAlignment.end,
         children: [
-          if (!message.isUser) ...[
-            CircleAvatar(
-              radius: 16,
-              backgroundColor: Colors.green.shade600,
-              child: const Icon(Icons.health_and_safety,
-                  color: Colors.white, size: 18),
-            ),
-            const SizedBox(width: 8),
-          ],
-          Flexible(
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              decoration: BoxDecoration(
-                color: message.isUser
-                    ? Colors.green.shade600
-                    : Colors.grey.shade100,
-                borderRadius: BorderRadius.circular(18).copyWith(
-                  bottomLeft: message.isUser
-                      ? const Radius.circular(18)
-                      : const Radius.circular(4),
-                  bottomRight: message.isUser
-                      ? const Radius.circular(4)
-                      : const Radius.circular(18),
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    offset: const Offset(0, 1),
-                    blurRadius: 2,
-                    color: Colors.black.withOpacity(0.1),
+          if (message.isBot)
+            Row(
+              children: [
+                Container(
+                  width: size.width * 0.08,
+                  height: size.width * 0.08,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF4CAF50),
+                    borderRadius: BorderRadius.circular(size.width * 0.04),
                   ),
-                ],
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (isLoading)
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            valueColor: AlwaysStoppedAnimation<Color>(
-                                Colors.green.shade600),
+                  child: const Icon(Icons.chat_bubble_outline_outlined,
+                      color: Colors.white, size: 15),
+                ),
+                SizedBox(width: size.width * 0.01),
+                const Text(
+                  'AI Assistant',
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: Color(0xFF6F6F6F),
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+          SizedBox(height: size.height * 0.005),
+          Row(
+            mainAxisAlignment:
+                message.isBot ? MainAxisAlignment.start : MainAxisAlignment.end,
+            children: [
+              Flexible(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: size.width * 0.04,
+                          vertical: size.width * 0.035),
+                      decoration: BoxDecoration(
+                        color: message.isBot
+                            ? Colors.white
+                            : const Color(0xFF4CAF50),
+                        borderRadius: BorderRadius.circular(size.width * 0.05),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.05),
+                            blurRadius: 5,
+                            offset: const Offset(0, 2),
                           ),
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          'Vaidya is typing...',
-                          style: TextStyle(
-                            color: Colors.grey.shade600,
-                            fontSize: 14,
-                            fontStyle: FontStyle.italic,
-                          ),
-                        ),
-                      ],
-                    )
-                  else
-                    Text(
-                      message.text,
-                      style: TextStyle(
-                        color: message.isUser ? Colors.white : Colors.black87,
-                        fontSize: 16,
-                        height: 1.4,
+                        ],
                       ),
-                    ),
-                  if (!isLoading)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 4),
                       child: Text(
-                        _formatTime(message.timestamp),
+                        message.text,
                         style: TextStyle(
-                          color: message.isUser
-                              ? Colors.white.withOpacity(0.7)
-                              : Colors.grey.shade600,
-                          fontSize: 12,
+                          color: message.isBot ? Colors.black87 : Colors.white,
+                          fontSize: size.width * 0.035,
                         ),
                       ),
                     ),
-                ],
+                    SizedBox(height: size.height * 0.004),
+                    Text(
+                      message.time,
+                      style: TextStyle(
+                        fontSize: size.width * 0.025,
+                        color: Colors.grey,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
+            ],
           ),
-          if (message.isUser) ...[
-            const SizedBox(width: 8),
-            CircleAvatar(
-              radius: 16,
-              backgroundColor: Colors.blue.shade600,
-              child: const Icon(Icons.person, color: Colors.white, size: 18),
-            ),
-          ],
         ],
       ),
     );
   }
+}
 
-  String _formatTime(DateTime timestamp) {
-    final hour = timestamp.hour > 12 ? timestamp.hour - 12 : timestamp.hour;
-    final period = timestamp.hour >= 12 ? 'PM' : 'AM';
-    return '${hour == 0 ? 12 : hour}:${timestamp.minute.toString().padLeft(2, '0')} $period';
+class LoadingBubble extends StatelessWidget {
+  const LoadingBubble({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: size.height * 0.006),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: size.width * 0.08,
+                height: size.width * 0.08,
+                decoration: BoxDecoration(
+                  color: const Color(0xFF4CAF50),
+                  borderRadius: BorderRadius.circular(size.width * 0.04),
+                ),
+                child: const Icon(Icons.chat_bubble_outline_outlined,
+                    color: Colors.white, size: 15),
+              ),
+              SizedBox(width: size.width * 0.01),
+              const Text(
+                'AI Assistant',
+                style: TextStyle(
+                  fontSize: 11,
+                  color: Color(0xFF6F6F6F),
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: size.height * 0.005),
+          Row(
+            children: [
+              Flexible(
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                      horizontal: size.width * 0.04,
+                      vertical: size.width * 0.035),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(size.width * 0.05),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.05),
+                        blurRadius: 5,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SizedBox(
+                        width: size.width * 0.04,
+                        height: size.width * 0.04,
+                        child: const CircularProgressIndicator(
+                          strokeWidth: 2,
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            Color(0xFF4CAF50),
+                          ),
+                        ),
+                      ),
+                      SizedBox(width: size.width * 0.02),
+                      const Text(
+                        'AI is typing...',
+                        style: TextStyle(
+                          color: Colors.black54,
+                          fontSize: 14,
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
   }
 }

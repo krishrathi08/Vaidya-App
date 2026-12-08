@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../utils/functions_uses.dart';
+import '../../../utils/ui_helpers.dart';
 import 'package:get/get.dart';
 
 import 'start_screen2.dart';
@@ -14,7 +14,7 @@ class StartScreen1 extends StatelessWidget {
     return Scaffold(
       body: Container(
         width: double.infinity,
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.center,
@@ -27,13 +27,13 @@ class StartScreen1 extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Spacer(flex: 3),
+            const Spacer(flex: 3),
 
             // Logo Circle with Image
             Container(
               width: size / 3,
               padding: EdgeInsets.all(size / 35),
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 shape: BoxShape.circle,
                 color: Color(0xFFEFF6FF),
               ),
@@ -56,7 +56,7 @@ class StartScreen1 extends StatelessWidget {
                 style:
                     style_(fontSize: size / 25, fontWeight: FontWeight.w400)),
 
-            Spacer(),
+            const Spacer(),
 
             // Dots Indicator
             Row(
@@ -75,12 +75,12 @@ class StartScreen1 extends StatelessWidget {
               padding: EdgeInsets.only(bottom: size / 2),
               child: ElevatedButton(
                 onPressed: () {
-                  Get.off(StartScreen2(),
+                  Get.off(const StartScreen2(),
                       transition: Transition.rightToLeft,
-                      duration: Duration(milliseconds: 350));
+                      duration: const Duration(milliseconds: 350));
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Color(0xff2563EB),
+                  backgroundColor: const Color(0xff2563EB),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(size / 5),
                   ),
@@ -112,7 +112,7 @@ class StartScreen1 extends StatelessWidget {
       margin: EdgeInsets.symmetric(horizontal: size / 70),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: isActive ? Color(0xFF2196F3) : Colors.grey[300],
+        color: isActive ? const Color(0xFF2196F3) : Colors.grey[300],
       ),
     );
   }

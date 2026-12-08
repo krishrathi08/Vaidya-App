@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:sanjeevika/services/user_session.dart';
 import 'package:sanjeevika/services/medicine_status_service.dart';
@@ -5,38 +6,44 @@ import 'package:sanjeevika/viewmodels/data_controller.dart';
 import 'package:get/get.dart';
 
 class PatientDatabase {
+  PatientDatabase({FirebaseFirestore? firestore}) : _injectedDb = firestore;
+
+  final FirebaseFirestore? _injectedDb;
+
+  // Looked up lazily so offline paths (and widget tests) never touch Firebase.
+  FirebaseFirestore get _db => _injectedDb ?? FirebaseFirestore.instance;
   final data = Get.find<Datacontroller>();
-  late String pid = data.patient_ID.value;
+  late String pid = data.patientId.value;
 
   /// Save complete patient profile to Firestore and local storage
   Future<bool> savePatientProfile(Map<String, dynamic> profileData) async {
     try {
       // Ensure we have the current patient ID
-      pid = data.patient_ID.value;
+      pid = data.patientId.value;
 
       if (pid.isEmpty) {
-        print('Error: Patient ID is empty');
+        debugPrint('Error: Patient ID is empty');
         return false;
       }
 
-      // Add metadata
-      profileData['savedAt'] = FieldValue.serverTimestamp();
+      // Add metadata. The server timestamp is a FieldValue, which cannot be
+      // JSON-encoded, so it only goes to Firestore and not to the local copy.
       profileData['lastModified'] = DateTime.now().toIso8601String();
 
       // Save to Firestore
-      await FirebaseFirestore.instance
-          .collection('patients')
-          .doc(pid)
-          .set(profileData, SetOptions(merge: true));
+      await _db.collection('patients').doc(pid).set(
+        {...profileData, 'savedAt': FieldValue.serverTimestamp()},
+        SetOptions(merge: true),
+      );
 
       // Save to local storage
       await UserSession.saveProfileData(profileData);
 
-      print(
+      debugPrint(
           'Patient profile saved successfully to both Firestore and local storage');
       return true;
     } catch (e) {
-      print('Error saving patient profile: $e');
+      debugPrint('Error saving patient profile: $e');
       return false;
     }
   }
@@ -44,21 +51,19 @@ class PatientDatabase {
   /// Fetch patient profile with fallback to local storage
   Future<Map<String, dynamic>?> getPatientProfile() async {
     try {
-      pid = data.patient_ID.value;
+      pid = data.patientId.value;
 
       if (pid.isEmpty) {
-        print('Error: Patient ID is empty');
+        debugPrint('Error: Patient ID is empty');
         return await UserSession.getLocalProfileData();
       }
 
       // Try to get from Firestore first
-      DocumentSnapshot doc = await FirebaseFirestore.instance
-          .collection('patients')
-          .doc(pid)
-          .get();
+      DocumentSnapshot doc = await _db.collection('patients').doc(pid).get();
 
       if (doc.exists) {
-        Map<String, dynamic> firestoreData = doc.data() as Map<String, dynamic>;
+        // Timestamps are turned into strings so the data can be cached as JSON.
+        final firestoreData = _jsonSafe(doc.data() as Map<String, dynamic>);
 
         // Save to local storage for offline access
         await UserSession.saveProfileData(firestoreData);
@@ -66,11 +71,11 @@ class PatientDatabase {
         return firestoreData;
       } else {
         // Fallback to local storage
-        print('No Firestore data found, using local storage');
+        debugPrint('No Firestore data found, using local storage');
         return await UserSession.getLocalProfileData();
       }
     } catch (e) {
-      print(
+      debugPrint(
           'Error getting patient profile from Firestore, trying local storage: $e');
       // Fallback to local storage
       return await UserSession.getLocalProfileData();
@@ -80,17 +85,17 @@ class PatientDatabase {
   /// Update specific fields in patient profile
   Future<bool> updatePatientProfile(Map<String, dynamic> updatedData) async {
     try {
-      pid = data.patient_ID.value;
+      pid = data.patientId.value;
 
       if (pid.isEmpty) {
-        print('Error: Patient ID is empty');
+        debugPrint('Error: Patient ID is empty');
         return false;
       }
 
       updatedData['lastModified'] = DateTime.now().toIso8601String();
 
       // Update Firestore
-      await FirebaseFirestore.instance
+      await _db
           .collection('patients')
           .doc(pid)
           .set(updatedData, SetOptions(merge: true));
@@ -109,9 +114,23 @@ class PatientDatabase {
 
       return true;
     } catch (e) {
-      print('Error updating patient profile: $e');
+      debugPrint('Error updating patient profile: $e');
       return false;
     }
+  }
+
+  /// Converts Firestore Timestamps (recursively) to ISO strings.
+  Map<String, dynamic> _jsonSafe(Map<String, dynamic> source) {
+    dynamic convert(dynamic value) {
+      if (value is Timestamp) return value.toDate().toIso8601String();
+      if (value is Map) {
+        return value.map((k, v) => MapEntry(k.toString(), convert(v)));
+      }
+      if (value is List) return value.map(convert).toList();
+      return value;
+    }
+
+    return convert(source) as Map<String, dynamic>;
   }
 
   /// Helper method to deep merge maps
@@ -129,19 +148,19 @@ class PatientDatabase {
   /// Delete patient profile document from Firestore and local storage
   Future<bool> deletePatientProfile() async {
     try {
-      pid = data.patient_ID.value;
+      pid = data.patientId.value;
 
       if (pid.isEmpty) {
-        print('Error: Patient ID is empty');
+        debugPrint('Error: Patient ID is empty');
         return false;
       }
 
-      await FirebaseFirestore.instance.collection('patients').doc(pid).delete();
+      await _db.collection('patients').doc(pid).delete();
       await UserSession.clearUserSession();
 
       return true;
     } catch (e) {
-      print('Error deleting patient profile: $e');
+      debugPrint('Error deleting patient profile: $e');
       return false;
     }
   }
@@ -155,7 +174,7 @@ class PatientDatabase {
       }
       return [];
     } catch (e) {
-      print('Error getting emergency contacts: $e');
+      debugPrint('Error getting emergency contacts: $e');
       return [];
     }
   }
@@ -183,7 +202,7 @@ class PatientDatabase {
       }
       return [];
     } catch (e) {
-      print('Error getting all medicines: $e');
+      debugPrint('Error getting all medicines: $e');
       return [];
     }
   }
@@ -265,7 +284,7 @@ class PatientDatabase {
       }
       return todaysMedications;
     } catch (e) {
-      print('Error getting today\'s medications: $e');
+      debugPrint('Error getting today\'s medications: $e');
       return [];
     }
   }

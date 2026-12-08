@@ -43,21 +43,21 @@ class AppointmentPage extends StatelessWidget {
             Expanded(
               child: ListView(
                 children: [
-                  AppointmentCard(
+                  const AppointmentCard(
                     doctorName: 'Dr. Matteo Romano',
                     specialty: 'Cardiologist',
                     nextAppointment: '5 June , 2025',
                     lastVisited: '15 May , 2025',
                   ),
                   const SizedBox(height: 16),
-                  AppointmentCard(
+                  const AppointmentCard(
                     doctorName: 'Dr. Matteo Romano',
                     specialty: 'Cardiologist',
                     nextAppointment: '5 June , 2025',
                     lastVisited: '15 May , 2025',
                   ),
                   const SizedBox(height: 16),
-                  AppointmentCard(
+                  const AppointmentCard(
                     doctorName: 'Dr. Matteo Romano',
                     specialty: 'Cardiologist',
                     nextAppointment: '5 June , 2025',
@@ -199,7 +199,7 @@ class AppointmentCard extends StatelessWidget {
       builder: (BuildContext context) {
         // Auto dismiss after 3 seconds
         Future.delayed(const Duration(seconds: 3), () {
-          if (Navigator.of(context).canPop()) {
+          if (context.mounted && Navigator.of(context).canPop()) {
             Navigator.of(context).pop();
           }
         });
@@ -246,7 +246,8 @@ class AppointmentCard extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               Container(
-                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
                 decoration: BoxDecoration(
                   color: const Color(0xFFF6FFF6),
                   borderRadius: BorderRadius.circular(20),
@@ -288,7 +289,8 @@ class AppointmentCard extends StatelessWidget {
                   width: 50,
                   height: 50,
                   fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => const Icon(Icons.error, color: Colors.red),
+                  errorBuilder: (_, __, ___) =>
+                      const Icon(Icons.error, color: Colors.red),
                 ),
               ),
               const SizedBox(width: 12),
@@ -333,7 +335,6 @@ class AppointmentCard extends StatelessWidget {
                           fontSize: 11,
                           fontWeight: FontWeight.w500,
                           color: Color(0xFF3F3F3F),
-
                         ),
                       ),
                       const SizedBox(height: 4),

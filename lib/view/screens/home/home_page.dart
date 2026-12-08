@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:sanjeevika/view/screens/profile/yajurnew_myprofile.dart';
+import 'package:sanjeevika/view/screens/profile/my_profile_page.dart';
 import 'home_page2.dart';
-import 'home_page3.dart' hide SizeConfig, style_;
+import 'home_page3.dart';
 import 'package:sanjeevika/view/widgets/common/side_bar.dart';
 import '../../../viewmodels/data_controller.dart';
-import '../../../utils/functions_uses.dart';
+import '../../../utils/ui_helpers.dart';
 import 'package:get/get.dart';
 import 'package:sanjeevika/services/patient_crud.dart';
 import 'package:sanjeevika/services/medicine_status_service.dart';
@@ -45,7 +45,7 @@ class _HomePageState extends State<HomePage> {
         isLoading = false;
       });
     } catch (e) {
-      print('Error loading home page data: $e');
+      debugPrint('Error loading home page data: $e');
       setState(() {
         isLoading = false;
       });
@@ -72,7 +72,7 @@ class _HomePageState extends State<HomePage> {
         appBar: _buildAppBar(width, height),
         drawer: const CustomSideBar(),
         body: Container(
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             gradient: LinearGradient(
               colors: [Color(0xffD7F3B8), Color(0xffffffff)],
               begin: Alignment.topCenter,
@@ -80,7 +80,7 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
           child: SingleChildScrollView(
-            physics: BouncingScrollPhysics(),
+            physics: const BouncingScrollPhysics(),
             padding: EdgeInsets.symmetric(
               horizontal: width * 0.04,
               vertical: height * 0.01,
@@ -101,9 +101,9 @@ class _HomePageState extends State<HomePage> {
                   }),
 
                 // Your original components - keeping them exactly as they were
-                TodaysMedicationsSection(),
+                const TodaysMedicationsSection(),
                 SizedBox(height: height * 0.03),
-                QuickAccessSection(),
+                const QuickAccessSection(),
                 SizedBox(height: width * 0.4),
               ],
             ),
@@ -128,7 +128,7 @@ class _HomePageState extends State<HomePage> {
         ),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(width * 0.067),
-          gradient: LinearGradient(
+          gradient: const LinearGradient(
             colors: [
               Color(0xffFFCBCB),
               Color(0xffFFE6D1),
@@ -149,7 +149,7 @@ class _HomePageState extends State<HomePage> {
                   children: [
                     Icon(
                       Icons.notifications_none,
-                      color: Color(0xffA00000),
+                      color: const Color(0xffA00000),
                       size: width * 0.063,
                     ),
                     SizedBox(width: width * 0.004),
@@ -167,7 +167,7 @@ class _HomePageState extends State<HomePage> {
                   onTap: () => _dismissMissedMedicine(index),
                   child: Icon(
                     Icons.close,
-                    color: Color(0xff820707),
+                    color: const Color(0xff820707),
                     size: width * 0.063,
                   ),
                 ),
@@ -202,7 +202,7 @@ class _HomePageState extends State<HomePage> {
           Text(
             'Vaidya',
             style: style_(
-              color: Color(0xFF005014),
+              color: const Color(0xFF005014),
               fontWeight: FontWeight.w900,
               fontSize: width * 0.06,
             ),
@@ -242,9 +242,9 @@ class _HomePageState extends State<HomePage> {
   Widget _buildUserProfile(double width, double height) {
     return GestureDetector(
       onTap: () {
-        Get.to(MyProfilePage(),
+        Get.to(const MyProfilePage(),
             transition: Transition.rightToLeft,
-            duration: Duration(milliseconds: 300));
+            duration: const Duration(milliseconds: 300));
       },
       child: Container(
         height: width * 0.11, // Reduced from 0.12 to 0.08 (8% of screen width)
@@ -270,7 +270,7 @@ class _HomePageState extends State<HomePage> {
               backgroundColor: Colors.white,
               child: Icon(
                 Icons.person,
-                color: Color(0XFF005014),
+                color: const Color(0XFF005014),
                 size: width *
                     0.03, // Reduced from 0.035 to 0.025 (2.5% of screen width)
               ),
@@ -280,11 +280,11 @@ class _HomePageState extends State<HomePage> {
                   left: width *
                       0.015), // Reduced from 0.018 to 0.012 (1.2% of screen width)
               child: Obx(() => Text(
-                    data.patient_ID.value.isNotEmpty
-                        ? data.patient_ID.value
+                    data.patientId.value.isNotEmpty
+                        ? data.patientId.value
                         : 'SJVK-LOADING',
                     style: style_(
-                      color: Color(0xFF005014),
+                      color: const Color(0xFF005014),
                       fontWeight: FontWeight.w900,
                       fontSize: width *
                           0.035, // Reduced from 0.045 to 0.032 (3.2% of screen width)
@@ -295,90 +295,5 @@ class _HomePageState extends State<HomePage> {
         ),
       ),
     );
-  }
-
-  Widget _buildNotificationCard(double width, double height) {
-    return Card(
-      margin: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(width * 0.067),
-      ),
-      elevation: 5,
-      child: Container(
-        width: double.infinity,
-        padding: EdgeInsets.symmetric(
-          horizontal: width * 0.05,
-          vertical: width * 0.035,
-        ),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(width * 0.067),
-          gradient: LinearGradient(
-            colors: [
-              Color(0xffFFCBCB),
-              Color(0xffFFE6D1),
-              Color(0xffFFDDC0),
-              Color(0xffFFDCDC),
-              Color(0xffFFCBCB),
-            ],
-          ),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _buildNotificationHeader(width, height),
-            SizedBox(height: width * 0.03),
-            _buildNotificationMessage(width, height),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildNotificationHeader(double width, double height) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            Icon(
-              Icons.notifications_none,
-              color: Color(0xffA00000),
-              size: width * 0.063,
-            ),
-            SizedBox(width: width * 0.004),
-            Text(
-              "Gentle Reminder:",
-              style: style_(
-                fontWeight: FontWeight.bold,
-                color: Colors.black,
-                fontSize: width * 0.04,
-              ),
-            ),
-          ],
-        ),
-        Icon(
-          Icons.close,
-          color: Color(0xff820707),
-          size: width * 0.063,
-        ),
-      ],
-    );
-  }
-
-  Widget _buildNotificationMessage(double width, double height) {
-    return Text(
-      "We noticed you missed your morning before-meal medicine. Please take care next time.\n -your health matters 💚.",
-      textAlign: TextAlign.left,
-      style: style_(
-        fontSize: width * 0.04,
-        fontWeight: FontWeight.w700,
-        color: Colors.grey.shade700,
-      ),
-    );
-  }
-
-  void _dismissNotification() {
-    print('Notification dismissed');
   }
 }
